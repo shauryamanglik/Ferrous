@@ -96,7 +96,7 @@ function chrome(cv, url, fb) {
   cv.addEventListener('webglcontextlost', e => e.preventDefault(), { once: true });
   cv.addEventListener('webglcontextrestored', () => chrome(cv, url, fb), { once: true });
   const VS = 'attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-  const FS = `precision highp float;uniform sampler2D uM;uniform vec2 uX;uniform float uT;uniform float uA;uniform vec2 uP;uniform vec2 uL;uniform float uLs;uniform vec3 uLc;varying vec2 vUv;
+  const FS = `precision highp float;uniform sampler2D uM;uniform vec2 uX;uniform float uT;uniform float uA;uniform vec2 uP;uniform vec2 uL;uniform float uLs;uniform vec3 uLc;uniform float uLt;varying vec2 vUv;
 float wob(float t,float a,float b,float c){return sin(t*a)*.62+sin(t*b+1.73)*.26+sin(t*c+4.11)*.12;}
 vec3 room(vec3 d){float y=clamp(d.y,-1.,1.);float a=atan(d.x,d.z);vec3 c=vec3(.012);
 c=mix(c,vec3(.085),smoothstep(-.95,-.52,y));c=mix(c,vec3(.34),smoothstep(-.52,-.12,y));c=mix(c,vec3(.045),smoothstep(-.12,-.026,y));
@@ -106,7 +106,7 @@ float band=pow(smoothstep(.55,0.,abs(sin(aa))),7.);float yb=smoothstep(.10,.42,y
 vec3 kd=normalize(vec3(wob(uT,.74,.39,.155)*.62,.70+wob(uT,.28,.61,.13)*.14,.62+wob(uT,.41,.19,.097)*.16));
 c+=vec3(1.,.99,.97)*pow(max(dot(d,kd),0.),26.)*1.5;
 float ar=a+uT*.40+wob(uT,.11,.059,.028)*.7+1.7;float rb=pow(smoothstep(.90,0.,abs(sin(ar*.5))),34.);
-c+=vec3(1.,.075,.04)*rb*smoothstep(-.30,.34,y)*1.85;return c;}
+c+=vec3(1.,.075,.04)*rb*smoothstep(-.30,.34,y)*1.85*(1.-uLt);return c;}
 void main(){vec2 uv=vec2(vUv.x,1.-vUv.y);vec4 m=texture2D(uM,uv);float c=m.a;vec2 px=1./uX;
 float cU=texture2D(uM,uv-vec2(0.,3.6*px.y)).a;float side=clamp(cU-c,0.,1.);if(c<.003&&side<.003)discard;
 vec3 N=normalize(m.rgb*2.-1.);N.y=-N.y;vec2 w=uv*vec2(uA,1.);
@@ -118,7 +118,8 @@ mat3 tl=mat3(1.,0.,0.,0.,cos(pt),-sin(pt),0.,sin(pt),cos(pt));mat3 ym=mat3(cos(y
 vec3 col=room(normalize(ym*tl*R));col+=pow(1.-clamp(dot(N,V),0.,1.),4.)*.22;col*=vec3(1.,.995,.985);
 vec2 lp=(uv-uL)*vec2(uA,1.);float fl=exp(-dot(lp,lp)*5.);vec3 Ld=normalize(vec3(-lp*1.7,.85));
 float sp=pow(max(dot(N,Ld),0.),24.);col+=uLc*(sp*1.25+fl*.28)*uLs*c;
-vec3 wall=room(normalize(vec3(0.,-.75,.66)))*.55+vec3(.02);col=mix(wall,col,c);float al=max(c,side);gl_FragColor=vec4(col*al,al);}`;
+if(uLt>.5){col=pow(max(col,0.),vec3(1.75))*vec3(.93,.95,.99)+vec3(.035,.038,.045);}
+vec3 wall=room(normalize(vec3(0.,-.75,.66)))*mix(.55,.3,uLt)+vec3(.02);col=mix(wall,col,c);float al=max(c,side);gl_FragColor=vec4(col*al,al);}`;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return fail();
@@ -148,7 +149,7 @@ vec3 wall=room(normalize(vec3(0.,-.75,.66)))*.55+vec3(.02);col=mix(wall,col,c);f
       lx += (ux - lx) * .14; ly += (uy - ly) * .14; ls += ((near ? 1 : 0) - ls) * .06;
       if (!isFinite(lx) || !isFinite(ly) || !isFinite(ls)) { lx = .5; ly = .5; ls = 0; } if (!isFinite(px) || !isFinite(py)) { px = 0; py = 0; }
       gl.uniform2f(U('uL'), lx, ly); gl.uniform1f(U('uLs'), ls); gl.uniform3fv(U('uLc'), [1, .95, .88]);
-      gl.uniform1f(U('uT'), t); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+      gl.uniform1f(U('uLt'), document.documentElement.getAttribute('data-theme') === 'light' ? 1 : 0); gl.uniform1f(U('uT'), t); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     const frame = () => { raf = 0; if (!vis) return; draw((performance.now() - t0) / 1000 * 1.3); cv.__last = performance.now(); raf = requestAnimationFrame(frame); };
     cv.__kick = () => { vis = true; if (!calm && !raf) raf = requestAnimationFrame(frame); if (calm) draw(6); };
     new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && !calm && !raf) raf = requestAnimationFrame(frame); }).observe(cv);

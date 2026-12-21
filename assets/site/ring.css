@@ -39,3 +39,6 @@ body.atop .nav .brand{opacity:0;visibility:hidden}
 /* short laptop screens: keep the lowered line clear of the scroll cue */
 @media (min-width:821px) and (max-height:780px){.hero .tag,.hero .hero-cta{top:6vh}}
 @media (max-width:350px){.hero .tag,.hero .tag p{font-size:10.75px!important}.hero .tag{width:calc(100% + 18px)!important;max-width:none!important;margin-left:-9px!important;margin-right:-9px!important}}
+/* no flash of the static ring: it stays hidden while the 3D ring loads, and only fades in if 3D never starts */
+.hero img.ring{transition:opacity .9s ease}
+.rg-wait .hero img.ring:not(.r3d){opacity:0}

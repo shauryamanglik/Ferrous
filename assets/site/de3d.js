@@ -51,6 +51,14 @@ async function boot(){
   const pool=new THREE.Mesh(new THREE.PlaneGeometry(22,11),new THREE.MeshBasicMaterial({map:grad([[0,'rgba(170,30,16,.13)'],[.3,'rgba(120,14,8,.06)'],[.6,'rgba(60,5,3,.015)'],[1,'rgba(0,0,0,0)']],256),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));
   pool.rotation.x=-Math.PI/2;pool.position.set(0,.006,.2);pool.renderOrder=3;S.add(pool);
   const shade=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.85,color:0x000000}));shade.rotation.x=-Math.PI/2;shade.position.y=.002;shade.renderOrder=2;shade.receiveShadow=true;S.add(shade);
+  /* light theme: the same scene on a steel-grey studio sweep; real contact shadows instead of the red pool */
+  const backDark=back.material.map;let backLight=null;
+  const theme=()=>{const L=document.documentElement.getAttribute('data-theme')==='light';
+    if(L&&!backLight)backLight=grad([[0,'#f8f9fa'],[.42,'#e8eaed'],[.78,'#d4d8dd'],[1,'#c9cdd3']],300);
+    back.material.map=L?backLight:backDark;back.material.color.setScalar(L?1:.55);back.material.needsUpdate=true;
+    S.background.set(L?0xc9cdd3:0x000000);pool.visible=!L;shade.material.opacity=L?.3:.85;shade.material.color.set(L?0x14171c:0x000000);
+    R.toneMappingExposure=L?1.08:.98;};
+  theme();addEventListener('fg-theme',theme);
 
   /* restoration shader: rust above the line, fresh paint below; welding hot spot */
   const UL={uS:{value:-.1},uG:{value:0},uW:{value:new THREE.Vector3()},uWi:{value:0}};

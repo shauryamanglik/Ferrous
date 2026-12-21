@@ -25,10 +25,13 @@ if(cv){
   const fill=new THREE.DirectionalLight(0x8a90a3,.7);fill.position.set(-3,2,6);scene.add(fill);
 
   // ground
-  const grid=new THREE.GridHelper(30,60,0x3a3a3a,0x1e1e1e);
-  grid.material.transparent=true;grid.material.opacity=.5;scene.add(grid);
+  // light mode: a pale steel grid instead of the dark one (dark lines read pink-grey on white)
+  const isL=()=>document.documentElement.getAttribute('data-theme')==='light';
+  const mkGrid=()=>{const L=isL(),g=new THREE.GridHelper(30,60,L?0xa3a9b1:0x3a3a3a,L?0xcdd1d6:0x1e1e1e);g.material.transparent=true;g.material.opacity=L?.75:.5;return g;};
+  let grid=mkGrid();scene.add(grid);
   const disc=new THREE.Mesh(new THREE.CircleGeometry(7,64),
-    new THREE.MeshBasicMaterial({color:0xbf1322,transparent:true,opacity:.05}));
+    new THREE.MeshBasicMaterial({color:0xbf1322,transparent:true,opacity:isL()?.025:.05}));
+  addEventListener('fg-theme',()=>{scene.remove(grid);grid.geometry.dispose();grid.material.dispose();grid=mkGrid();scene.add(grid);disc.material.opacity=isL()?.025:.05;});
   disc.rotation.x=-Math.PI/2;disc.position.y=.001;scene.add(disc);
 
   // person silhouette (1.75 m) on a canvas texture

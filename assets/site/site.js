@@ -149,7 +149,7 @@ vec3 wall=room(normalize(vec3(0.,-.75,.66)))*mix(.55,.3,uLt)+vec3(.02);col=mix(w
       lx += (ux - lx) * .14; ly += (uy - ly) * .14; ls += ((near ? 1 : 0) - ls) * .06;
       if (!isFinite(lx) || !isFinite(ly) || !isFinite(ls)) { lx = .5; ly = .5; ls = 0; } if (!isFinite(px) || !isFinite(py)) { px = 0; py = 0; }
       gl.uniform2f(U('uL'), lx, ly); gl.uniform1f(U('uLs'), ls); gl.uniform3fv(U('uLc'), [1, .95, .88]);
-      gl.uniform1f(U('uLt'), document.documentElement.getAttribute('data-theme') === 'light' ? 1 : 0); gl.uniform1f(U('uT'), t); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+      gl.uniform1f(U('uLt'), document.documentElement.getAttribute('data-theme') === 'light' && document.documentElement.getAttribute('data-lw') !== 'prev' ? 1 : 0); gl.uniform1f(U('uT'), t); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     const frame = () => { raf = 0; if (!vis) return; draw((performance.now() - t0) / 1000 * 1.3); cv.__last = performance.now(); raf = requestAnimationFrame(frame); };
     cv.__kick = () => { vis = true; if (!calm && !raf) raf = requestAnimationFrame(frame); if (calm) draw(6); };
     new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && !calm && !raf) raf = requestAnimationFrame(frame); }).observe(cv);
@@ -171,7 +171,7 @@ if (fine && !calm) {
 
 /* ---------- nav ---------- */
 const burger = $('.burger'); let lastTogStamp = -1e9, lastTogNow = -1e9;
-const setMenu = o => { document.body.classList.toggle('mopen', o); document.body.classList.toggle('lock', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); };
+let mcT = 0; const setMenu = o => { const B = document.body; clearTimeout(mcT); if (!o && B.classList.contains('mopen')) { B.classList.add('mclosing'); mcT = setTimeout(() => B.classList.remove('mclosing'), 460); } else B.classList.remove('mclosing'); document.body.classList.toggle('mopen', o); document.body.classList.toggle('lock', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); };
 /* one toggle per tap: a queued second tap on a busy phone must never close what the first one opened */
 burger.addEventListener('click', e => { const now = performance.now();
   if (Math.min(e.timeStamp - lastTogStamp, now - lastTogNow) < 700) return;   // too soon after the last toggle by either clock: busy phone, queued or impatient tap

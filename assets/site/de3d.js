@@ -56,10 +56,12 @@ async function boot(){
   const theme=()=>{const L=document.documentElement.getAttribute('data-theme')==='light';
     if(L&&!backLight)backLight=grad([[0,'#f8f9fa'],[.42,'#e8eaed'],[.78,'#d4d8dd'],[1,'#c9cdd3']],300);
     back.material.map=L?backLight:backDark;back.material.color.setScalar(L?1:.55);back.material.needsUpdate=true;
-    LT=L;S.background=L?null:BG_DARK;back.visible=!L;R.setClearColor(0x000000,L?0:1);   // light: transparent, the parts sit straight on the page
+    const XH=document.documentElement.getAttribute('data-x-hero')==='off';   // sandbox switch: previous boxed light studio
+    if(L&&XH){LT=false;S.background=new THREE.Color(0xc9cdd3);back.visible=true;R.setClearColor(0x000000,1);}
+    else{LT=L;S.background=L?null:BG_DARK;back.visible=!L;R.setClearColor(0x000000,L?0:1);}   // light: transparent, the parts sit straight on the page
     pool.visible=!L;shade.material.opacity=L?.26:.85;shade.material.color.set(L?0x14171c:0x000000);
     R.toneMappingExposure=L?1.08:.98;};
-  theme();addEventListener('fg-theme',theme);
+  theme();addEventListener('fg-theme',theme);new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-x-hero']});
 
   /* restoration shader: rust above the line, fresh paint below; welding hot spot */
   const UL={uS:{value:-.1},uG:{value:0},uW:{value:new THREE.Vector3()},uWi:{value:0}};

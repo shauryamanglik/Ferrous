@@ -32,6 +32,15 @@ if(cv){
   const disc=new THREE.Mesh(new THREE.CircleGeometry(7,64),
     new THREE.MeshBasicMaterial({color:0xbf1322,transparent:true,opacity:isL()?.025:.05}));
   addEventListener('fg-theme',()=>{scene.remove(grid);grid.geometry.dispose();grid.material.dispose();grid=mkGrid();scene.add(grid);disc.material.opacity=isL()?.025:.05;});
+  /* light mode: studio reflections + brighter machined steel, softer red rim; dark keeps its exact values */
+  let envL=null;const hemi=scene.children.find(o=>o.isHemisphereLight);
+  const litTheme=()=>{const L=isL();
+    if(L&&!envL){import('three/addons/environments/RoomEnvironment.js').then(m=>{const pm=new THREE.PMREMGenerator(renderer);envL=pm.fromScene(new m.RoomEnvironment(),.04).texture;pm.dispose();litTheme();}).catch(()=>{});}
+    scene.environment=L?envL:null;
+    steelMat.color.set(L?0xd6dae0:0xb9bdc7);steelMat.metalness=L?.72:.92;steelMat.roughness=L?.3:.34;steelMat.envMapIntensity=L?1.05:1;steelMat.needsUpdate=true;
+    if(hemi){hemi.intensity=L?1.5:1.15;hemi.color.set(L?0xffffff:0xb9bcc8);hemi.groundColor.set(L?0x7d828c:0x16161a);}
+    key.intensity=L?2.4:2.1;rim.intensity=L?.45:1.1;fill.intensity=L?1.0:.7;};
+  addEventListener('fg-theme',litTheme);
   disc.rotation.x=-Math.PI/2;disc.position.y=.001;scene.add(disc);
 
   // person silhouette (1.75 m) on a canvas texture
@@ -100,6 +109,7 @@ if(cv){
   const ralGroup=new THREE.Group();scene.add(ralGroup);
   const steelMat=new THREE.MeshStandardMaterial({color:0xb9bdc7,metalness:.92,roughness:.34});
   let baseSize=1, ready=false, fallback=false;
+  litTheme();
 
   function frame(sizeM){
     // place person beside model

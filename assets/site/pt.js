@@ -10,9 +10,9 @@
   var COVER = 'linear-gradient(135deg,#f0461c 0,#d8261a 14%,#b3121a 30%,#850b10 50%,#4a0508 74%,#1c0103 100%)';
   var FEATHER = 'linear-gradient(135deg,transparent 0,#000 19%,#000 81%,transparent 100%)';
   // light theme: the same wipe, only the far end of the gradient settles into steel paper instead of black
-  var LCOVER = 'linear-gradient(135deg,#f0461c 0,#d8261a 14%,#b3121a 30%,#9a0e18 44%,#c9ccd1 60%,#e4e6e9 70%,#EDEEF0 80%,#EDEEF0 100%)';
+  var LCOVER = 'linear-gradient(135deg,#f0461c 0,#d8261a 14%,#b3121a 30%,#9a0e18 50%,#7c0a12 74%,#5e070d 100%)';
   var GEO = 'position:fixed;left:-35vw;top:-35vh;width:170vw;height:170vh;pointer-events:none;background:var(--ptc);-webkit-mask-image:' + FEATHER + ';mask-image:' + FEATHER + ';';
-  var css = ':root{--ptc:' + COVER + ';--ptf:#000}html[data-theme=light]{--ptc:' + LCOVER + ';--ptf:#EDEEF0}' +
+  var css = ':root{--ptc:' + COVER + ';--ptf:#000}html[data-theme=light]{--ptc:' + LCOVER + ';--ptf:#EDEEF0}html[data-theme=light] .pt-cv,html[data-theme=light].pt-cover::after{-webkit-mask-image:' + FEATHER + ',linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%)!important;mask-image:' + FEATHER + ',linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%)!important;-webkit-mask-composite:source-in,source-in!important;mask-composite:intersect!important}' +
     '.pt-cv{' + GEO + 'z-index:2147483600;will-change:transform,opacity;backface-visibility:hidden}' +
     '.pt-bl{position:fixed;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;z-index:2147483601;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}' +
     '.pt-f{position:fixed;inset:0;z-index:2147483600;pointer-events:none;background:var(--ptf);opacity:0;transition:opacity .3s ease}.pt-f.on{opacity:1}' +
@@ -47,7 +47,9 @@
     } else {
       document.body.appendChild(cv);
       // drain toward the bottom-right while fading: the feathered edge keeps it soft
-      var an = cv.animate([{ transform: 'translate3d(0,0,0)', opacity: 1 }, { transform: 'translate3d(100vw,100vh,0)', opacity: 0 }],
+      // light: slide fully off instead of fading (red fading over a light page reads as pink); dark unchanged
+      var LT = document.documentElement.getAttribute('data-theme') === 'light';
+      var an = cv.animate(LT ? [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(170vw,170vh,0)' }] : [{ transform: 'translate3d(0,0,0)', opacity: 1 }, { transform: 'translate3d(100vw,100vh,0)', opacity: 0 }],
         { duration: 560, easing: 'cubic-bezier(.55,.05,.25,1)', fill: 'both' });
       an.onfinish = function () { if (!window.__ptHold) cv.remove(); };
     }

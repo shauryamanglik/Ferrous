@@ -145,11 +145,7 @@
       var n = pick(c.textContent, [[/reach|india/, 'globe'], [/km|nagpur/, 'route'], [/repair|urgent/, 'bolt'], [/logist|cost/, 'truck']], 'globe');
       add(c, n); c.classList.add('lic-g-chips');
     });
-    // careers: job card rows (location, experience, pay) when present
-    document.querySelectorAll('.jc-rows > *').forEach(function (r) {
-      var n = pick(r.textContent, [[/₹|lpa|salary|ctc|month/, 'rupee'], [/year|exp/, 'brief'], [/midc|chandrapur|pune|chakan|tadali/, 'pin']], null);
-      if (n) { var sp = r.querySelector('span') || r; add(sp, n); sp.classList.add('lic-g-jobs'); [].slice.call(sp.childNodes).forEach(function (t) { if (t.nodeType === 3 && t.textContent.trim()) { var w = document.createElement('span'); w.className = 'lbl-t'; t.replaceWith(w); w.appendChild(t); } }); }
-    });
+    // careers: job card rows stay as text labels (Location, Workplace, Salary)
     // workshop lists
     document.querySelectorAll('.fac .card h4').forEach(function (h) {
       var n = pick(h.textContent, [[/fabric/, 'flame'], [/machine/, 'cog'], [/special/, 'spark']], 'cog');
@@ -468,7 +464,7 @@
   var SUN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="th-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g><path class="th-moon" d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg>';
   function themeUi() { var H = document.documentElement;
     function label(b) { var l = isLight(); b.setAttribute('aria-label', l ? 'Switch to dark mode' : 'Switch to light mode'); b.setAttribute('aria-pressed', l ? 'true' : 'false'); var t = b.querySelector('.th-t'); if (t) t.textContent = l ? 'Dark mode' : 'Light mode'; }
-    function apply(light) { if (light) H.setAttribute('data-theme', 'light'); else H.removeAttribute('data-theme'); try { localStorage.setItem('fg-theme', light ? 'light' : 'dark'); } catch (e) {}
+    function apply(light) { if (light) H.setAttribute('data-theme', 'light'); else H.removeAttribute('data-theme'); try { localStorage.setItem('fg-theme', light ? 'light' : 'dark'); } catch (e) {} try { window.name = (window.name || '').replace(/;?fg-theme=\w+/g, '') + ';fg-theme=' + (light ? 'light' : 'dark'); } catch (e) {}
       var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', light ? '#ffffff' : '#000000');
       if (light) markInv(); document.querySelectorAll('.thm').forEach(label); window.dispatchEvent(new CustomEvent('fg-theme', { detail: light ? 'light' : 'dark' })); }
     var switching = false;

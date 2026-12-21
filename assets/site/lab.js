@@ -471,7 +471,7 @@
   function xgroup(h) { for (var n in XG) if (XG[n].indexOf(h) > -1) return n; return ''; }
   function swapImg(i, L) { var s = i.getAttribute('src') || '', o = i.dataset.osrc || s;
     for (var k = 0; k < LSWAP.length; k++) { var h = LSWAP[k], m = o.match(new RegExp(h + '\\.(webp|png)'));
-      if (!m) continue; var n = xgroup(h), want = !L || (n && n !== 'ba' && XO(n)) ? o : o.replace(m[0], h + (n === 'ba' && XO('ba') ? '-l0' : '-l') + '.webp');
+      if (!m) continue; var n = xgroup(h), want = !L || (n && n !== 'ba' && XO(n)) ? o : o.replace(m[0], h + (n === 'ba' ? (XO('ba') ? '-l0' : '-l2') : '-l') + '.webp');
       if (want !== s) { i.dataset.osrc = o; i.setAttribute('src', want); } return; } }
   function swapMedia(root) { var L = isLight(); (root && root.querySelectorAll ? root : document).querySelectorAll('img').forEach(function (i) { swapImg(i, L); }); }
   function swapMediaOld() { var L = isLight(); document.querySelectorAll('img').forEach(function (i) { var s = i.getAttribute('src') || ''; for (var k = 0; k < LSWAP.length; k++) { var h = LSWAP[k];

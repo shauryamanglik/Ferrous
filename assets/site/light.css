@@ -960,9 +960,11 @@ html[data-theme=light]:not(#_) :is(.g img,.cp .shot img,.k-wall img){filter:gray
 html[data-theme=light]:not(#_) .hero{background:
   radial-gradient(1100px 700px at -8% -12%,rgba(226,112,40,.17),rgba(198,40,10,.05) 34%,transparent 58%),
   linear-gradient(180deg,#F4F5F7 0%,#EDEEF0 100%)!important}
-html[data-theme=light]:not(#_) .hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+html[data-theme=light]:not(#_) .hero::before{left:0;top:0;width:auto;height:auto;margin:0;inset:0;z-index:-3;border-radius:0;
   background-image:linear-gradient(rgba(18,22,28,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(18,22,28,.045) 1px,transparent 1px);background-size:56px 56px;
   -webkit-mask:radial-gradient(ellipse 60% 55% at 50% 48%,#000 0%,transparent 75%);mask:radial-gradient(ellipse 60% 55% at 50% 48%,#000 0%,transparent 75%)}
+/* the ring flies through on scroll: fade it into the page at the hero's foot, like dark mode fades to black */
+html[data-theme=light]:not(#_) .hero::after{background:radial-gradient(ellipse 52% 40% at 50% 48%,rgba(237,238,240,.55),transparent 75%),linear-gradient(0deg,#EDEEF0 0%,rgba(237,238,240,.92) 9%,rgba(237,238,240,0) 32%)!important}
 html[data-theme=light]:not(#_) .hero :is(.heat,.hglow,.hgrain){display:none!important}
 html[data-theme=light]:not(#_) .ring3d.on{opacity:calc(.72 * var(--rgfade,1))!important;mix-blend-mode:normal;filter:drop-shadow(0 34px 40px rgba(17,20,24,.16)) drop-shadow(0 4px 6px rgba(17,20,24,.08))!important}
 html[data-theme=light]:not(#_) .hero img.ring{opacity:.55}
@@ -1032,8 +1034,6 @@ html[data-theme=light]:not(#_) .eq-box{background:#F8F9FA!important;border-color
 
 /* ---------- footer ---------- */
 html[data-theme=light]:not(#_) .foot{background:linear-gradient(180deg,#EDEEF0,#E6E8EB)}
-html[data-theme=light]:not(#_) .fw::after{background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) no-repeat;mix-blend-mode:normal}
-html[data-theme=light].u-sheen:not(#_) .foot .fw::after{background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.9) 49%,rgba(196,82,14,.35) 51%,transparent 58%);mix-blend-mode:normal}
 
 html[data-theme=light]:not(#_) .nav .ln{text-shadow:none!important}
 html[data-theme=light]:not(#_) .nav .ln::before,html[data-theme=light]:not(#_) .nav .ln::after{opacity:.35}
@@ -1044,8 +1044,8 @@ html[data-theme=light]:not(#_) .hero .tag{text-shadow:0 0 18px rgba(237,238,240,
 html[data-theme=light].u-forge:not(#_) .red-word.heat-on{animation-name:forge-l}
 
 /* ---------- page transition: ember sweep into steel paper ---------- */
-html[data-theme=light] .pt-cv{background:linear-gradient(135deg,#f0461c 0,#d8261a 16%,#b3121a 34%,#9c0e1a 48%,#cfd2d6 64%,#EDEEF0 82%)!important}
-html[data-theme=light] .pt-f{background:#EDEEF0!important}
+html[data-theme=light]:not(#_) .pt-cv{background:linear-gradient(135deg,#F07A3A 0,#D8261A 7%,#B3121F 15%,#8C0B16 19.5%,#EDEEF0 20.5%,#EDEEF0 100%)!important}
+html[data-theme=light]:not(#_) .pt-f{background:#EDEEF0!important}
 
 /* ---------- dark-only atmosphere off ---------- */
 html[data-theme=light]:not(#_) canvas.dust{display:none!important}
@@ -1097,16 +1097,16 @@ html[data-theme=light]:not(#_) .hero .gi{color:#B3121F}
 /* =====================================================================
    RED BUTTONS · machined red, designed for light (replaces the ember glow)
    ===================================================================== */
-html[data-theme=light]:not(#_) :is(.btn.btn-p,.nav .btn.btn-p,.nn .enter,.btn-p){
+html[data-theme=light]:not(#_) :is(.btn.btn-p,.nav .btn.btn-p,.nn .enter,.btn-p,.jc-go){
   color:#fff!important;animation:none!important;
   background:linear-gradient(180deg,#C9161F 0%,#B3121F 55%,#A3101B 100%)!important;
   border:1px solid #8C0B16!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(70,0,8,.25),0 1px 1px rgba(17,20,24,.12),0 8px 16px -8px rgba(140,11,22,.55)!important;
   text-shadow:0 1px 0 rgba(80,0,8,.25);
   transition:background-color .25s,box-shadow .3s,transform .25s cubic-bezier(.22,1,.36,1),filter .25s!important}
-html[data-theme=light]:not(#_) :is(.btn.btn-p,.nn .enter,.btn-p)::before,
-html[data-theme=light]:not(#_) :is(.btn.btn-p,.nn .enter,.btn-p)::after{display:none!important}
-html[data-theme=light]:not(#_) :is(.btn.btn-p:hover,.nn:hover .enter,.btn-p:hover){
+html[data-theme=light]:not(#_) :is(.btn.btn-p,.nn .enter,.btn-p,.jc-go)::before,
+html[data-theme=light]:not(#_) :is(.btn.btn-p,.nn .enter,.btn-p,.jc-go)::after{display:none!important}
+html[data-theme=light]:not(#_) :is(.btn.btn-p:hover,.nn:hover .enter,.btn-p:hover,.jcard:hover .jc-go){
   background:linear-gradient(180deg,#D81B24 0%,#C0141E 55%,#AC111C 100%)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(70,0,8,.25),0 2px 2px rgba(17,20,24,.1),0 14px 24px -10px rgba(160,14,26,.55)!important;
   transform:translateY(-1px)}
@@ -1117,3 +1117,32 @@ html[data-theme=light]:not(#_) .btn-p .ar{background:rgba(255,255,255,.18)!impor
 html[data-theme=light]:not(#_) .btn-p:hover .ar{background:rgba(255,255,255,.28)!important}
 html[data-theme=light]:not(#_) .mnav .qa a{background:#fff!important;border:1px solid #DADDE1!important;color:#121316!important;box-shadow:0 1px 2px rgba(17,20,24,.05)!important}
 html[data-theme=light]:not(#_) .mnav .qa a svg{color:#B3121F}
+
+/* =====================================================================
+   INDIA MAP · white plate with steel state lines, ember-to-red routes
+   ===================================================================== */
+html[data-theme=light]:not(#_) .mapx img{filter:drop-shadow(0 18px 26px rgba(17,20,24,.16)) drop-shadow(0 2px 3px rgba(17,20,24,.1))}
+html[data-theme=light]:not(#_) .mapx.in img{opacity:1}
+html[data-theme=light]:not(#_) .mapx.in .ol{stroke:rgba(179,18,31,.35)}
+html[data-theme=light]:not(#_) .mapx #runG stop:first-child{stop-color:#F07A3A}
+html[data-theme=light]:not(#_) .mapx #runG stop:last-child{stop-color:#B3121F}
+html[data-theme=light]:not(#_) .mapx :is(.rt-run,.u-run){filter:drop-shadow(0 0 3px rgba(200,40,20,.35))}
+html[data-theme=light]:not(#_) .mapx :is(.rt-base,.u-base){stroke:rgba(18,22,28,.22)}
+html[data-theme=light]:not(#_) .mapx :is(.pt,.end){fill:#C8170F}
+html[data-theme=light]:not(#_) .mapx :is(.pt2,.tp,.ring,.rad,.hub2){stroke:#C8170F}
+html[data-theme=light]:not(#_) .mapx .u-end{fill:#C8170F}
+html[data-theme=light]:not(#_) .mapx .lbl{fill:#121316}
+html[data-theme=light]:not(#_) .mapx .cur-x{stroke:#121316}
+
+/* =====================================================================
+   FOOTER WORDMARK · gunmetal chrome to match the hero, a clean white glint
+   ===================================================================== */
+html[data-theme=light]:not(#_) .foot .fw img{filter:grayscale(1) brightness(.5) contrast(1.4) drop-shadow(0 10px 14px rgba(17,20,24,.16))}
+html[data-theme=light].u-sheen:not(#_) .foot .fw::after{background:linear-gradient(100deg,transparent 43%,rgba(255,255,255,.75) 50%,transparent 57%) no-repeat;background-size:280% 100%;background-position:calc(110% - var(--sp,0) * 120%) 0;mix-blend-mode:normal!important}
+html[data-theme=light]:not(#_) .pt-bl{display:none!important}
+
+html[data-theme=light]:not(#_) .jc-go i{background:rgba(255,255,255,.18)!important;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+html[data-theme=light]:not(#_) .jcard:hover .jc-go i{background:rgba(255,255,255,.28)!important}
+html[data-theme=light]:not(#_) .nav .chip.here{background:#B3121F!important;border-color:#8C0B16!important;color:#fff!important}
+html[data-theme=light]:not(#_) .nav .chip.here b{color:#fff}
+html[data-theme=light]:not(#_) :is(.soc a,.fsoc a):hover{background:#B3121F!important;border-color:#8C0B16!important;color:#fff!important;box-shadow:0 8px 16px -8px rgba(140,11,22,.5)!important}

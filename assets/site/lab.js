@@ -428,7 +428,7 @@
   /* ---------- light / dark theme (default dark) ---------- */
   var INV = ['0cbd82dc994d5d', '1c8f61d1952f26', '491336e30561fa', '612337037a81be', '69a42cd837ee5f', '798e32209fc6ab', '93ef8baf9ea5d5', '9bea3325d0d9df', 'cf56a290bf5c6e', 'dab927a7019fdb', 'dabd0fdbf95242', 'df0199fe9f9108', 'eb4bf6e9524437', 'ffab106d6046de'];
   /* light theme: swap dark-backdrop renders for cut-out versions (only fetched in light mode) */
-  var LSWAP = ['4e4bd4e9b0b3ab', 'df2429aa29e418', '2c57ebb5862167'];
+  var LSWAP = ['4e4bd4e9b0b3ab', 'df2429aa29e418', '2c57ebb5862167', 'bb4bc0affac10f'];
   function swapMedia() { var L = isLight(); document.querySelectorAll('img').forEach(function (i) { var s = i.getAttribute('src') || ''; for (var k = 0; k < LSWAP.length; k++) { var h = LSWAP[k];
       if (L && s.indexOf(h + '.webp') > -1) { i.setAttribute('src', s.replace(h + '.webp', h + '-l.webp')); return; }
       if (!L && s.indexOf(h + '-l.webp') > -1) { i.setAttribute('src', s.replace(h + '-l.webp', h + '.webp')); return; } } }); }

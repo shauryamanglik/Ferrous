@@ -225,12 +225,41 @@ const urls = [
   { u: SITE + '/careers', p: '0.8', f: 'weekly'  },
   ...JOBS.map(j => ({ u: SITE + jobUrl(j), p: '0.7', f: 'weekly' }))
 ];
+/* each page's lastmod is the day its content last changed (not the build day): hashes live in data/sitemap-dates.json,
+   refreshed by local builds and committed, so production builds keep stable dates */
+const crypto = require('crypto');
+const DATES_F = path.join(ROOT, 'data', 'sitemap-dates.json');
+let DATES = {}; try { DATES = JSON.parse(fs.readFileSync(DATES_F, 'utf8')); } catch (e) {}
+const fileFor = u => { const rel = u.slice(SITE.length).replace(/^\//, ''); return path.join(ROOT, rel ? rel + '/index.html' : 'index.html'); };
+const changed = [];
+urls.forEach(x => {
+  let h = '';
+  try { h = crypto.createHash('sha1').update(fs.readFileSync(fileFor(x.u), 'utf8').replace(/\?v=[0-9a-f]+/g, '')).digest('hex').slice(0, 16); } catch (e) {}
+  const prev = DATES[x.u];
+  if (!prev || prev.h !== h) { DATES[x.u] = { h, d: today }; changed.push(x.u); }
+  x.d = DATES[x.u].d;
+});
+if (!process.env.VERCEL) fs.writeFileSync(DATES_F, JSON.stringify(DATES, null, 1) + '\n');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(x => `  <url><loc>${x.u}</loc><lastmod>${today}</lastmod><changefreq>${x.f}</changefreq><priority>${x.p}</priority></url>`).join('\n')}
+${urls.map(x => `  <url><loc>${x.u}</loc><lastmod>${x.d}</lastmod><changefreq>${x.f}</changefreq><priority>${x.p}</priority></url>`).join('\n')}
 </urlset>
 `);
 
+/* IndexNow (Bing, which also feeds ChatGPT search, plus Yandex and others): on production deploys, tell them which
+   pages changed. Never blocks or fails the build. Key file: /dbf847bd592b5d112842979be05a3d8b.txt at the site root. */
+const INDEXNOW_dbf847bd592b5d112842979be05a3d8b = 'dbf847bd592b5d112842979be05a3d8b';
+const indexNow = async () => {
+  if (process.env.VERCEL_ENV !== 'production') return;
+  const list = urls.filter(x => x.d === today).map(x => x.u);   // pages whose recorded change date is today (set by the local build that preceded this deploy)
+  if (!list.length) return console.log('  IndexNow: nothing changed today');
+  try {
+    const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 8000);
+    const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ host: 'www.ferrous.co.in', key: INDEXNOW_dbf847bd592b5d112842979be05a3d8b, keyLocation: SITE + '/' + INDEXNOW_dbf847bd592b5d112842979be05a3d8b + '.txt', urlList: list }) });
+    clearTimeout(t); console.log('  IndexNow:', r.status, list.length, 'url(s)');
+  } catch (e) { console.log('  IndexNow skipped:', e.message); }
+};
 console.log(`\n  Done. ${JOBS.length} live role${JOBS.length === 1 ? '' : 's'}.`);
 JOBS.forEach(j => console.log(`    ${j.title}  ->  ${jobUrl(j)}`));
 const off = DATA.jobs.length - JOBS.length;
@@ -251,3 +280,5 @@ console.log('');
   fs.writeFileSync(path.join(ROOT, 'llms.txt'), L.filter((x, i, a) => !(x === '' && a[i - 1] === '')).join('\n'));
   console.log('  llms.txt');
 }
+
+indexNow().catch(() => {});

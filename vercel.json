@@ -90,5 +90,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "ferrous.co.in"
+        }
+      ],
+      "destination": "https://www.ferrous.co.in/:path",
+      "permanent": true
+    }
   ]
 }

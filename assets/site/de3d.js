@@ -27,10 +27,10 @@ async function boot(){
   const wrap=document.createElement('div');wrap.className='de3d loading';
   wrap.innerHTML='<canvas aria-label="3D view of two coal mill conveyor bodies, one worn and one restored by Deepak Engineering, with a worker for scale" role="img"></canvas><button type="button" class="de3d-btn"><i></i><span>Tap to restore</span></button>';
   vis.appendChild(wrap);const cv=wrap.querySelector('canvas');
-  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'});
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
   R.setPixelRatio(Math.min(devicePixelRatio,low?1.5:2));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.98;
   R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-  const S=new THREE.Scene();S.background=new THREE.Color(0x000000);
+  let LT=false;const S=new THREE.Scene();S.background=new THREE.Color(0x000000);
   {const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(R),.03).texture;S.environmentIntensity=.75;}
   const cam=new THREE.PerspectiveCamera(34,1,.1,200);
 
@@ -52,11 +52,12 @@ async function boot(){
   pool.rotation.x=-Math.PI/2;pool.position.set(0,.006,.2);pool.renderOrder=3;S.add(pool);
   const shade=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.85,color:0x000000}));shade.rotation.x=-Math.PI/2;shade.position.y=.002;shade.renderOrder=2;shade.receiveShadow=true;S.add(shade);
   /* light theme: the same scene on a steel-grey studio sweep; real contact shadows instead of the red pool */
-  const backDark=back.material.map;let backLight=null;
+  const backDark=back.material.map;let backLight=null;const BG_DARK=S.background;
   const theme=()=>{const L=document.documentElement.getAttribute('data-theme')==='light';
     if(L&&!backLight)backLight=grad([[0,'#f8f9fa'],[.42,'#e8eaed'],[.78,'#d4d8dd'],[1,'#c9cdd3']],300);
     back.material.map=L?backLight:backDark;back.material.color.setScalar(L?1:.55);back.material.needsUpdate=true;
-    S.background.set(L?0xc9cdd3:0x000000);pool.visible=!L;shade.material.opacity=L?.3:.85;shade.material.color.set(L?0x14171c:0x000000);
+    LT=L;S.background=L?null:BG_DARK;back.visible=!L;R.setClearColor(0x000000,L?0:1);   // light: transparent, the parts sit straight on the page
+    pool.visible=!L;shade.material.opacity=L?.26:.85;shade.material.color.set(L?0x14171c:0x000000);
     R.toneMappingExposure=L?1.08:.98;};
   theme();addEventListener('fg-theme',theme);
 
@@ -185,7 +186,7 @@ float wornF(){float f=clamp((fb(vW*1.15+5.)*.75+fb(vW*4.3+1.)*.25-.22)/.56,0.,1.
     if(FIXP!==null){UL.uS.value=+FIXP;UL.uWi.value=0;}
     for(let i=0;i<SN;i++){if(sl[i]<=0){sp[i*3+1]=-99;continue;}sl[i]-=dt;sv[i].y-=7*dt;sp[i*3]+=sv[i].x*dt;sp[i*3+1]+=sv[i].y*dt;sp[i*3+2]+=sv[i].z*dt;if(sp[i*3+1]<.01){sp[i*3+1]=.01;sv[i].y*=-.25;sv[i].x*=.6;sv[i].z*=.6;}}
     sg.attributes.position.needsUpdate=true;
-    CP.render();raf=requestAnimationFrame(frame);}
+    if(LT)R.render(S,cam);else CP.render();raf=requestAnimationFrame(frame);}
   new MutationObserver(()=>tick()).observe(D,{attributes:true,attributeFilter:['data-deh']});
   tick();
 }

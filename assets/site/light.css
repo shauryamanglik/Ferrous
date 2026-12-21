@@ -947,8 +947,6 @@ html[data-theme=light]:not(#_) :is(.plot,.k-ban,.cp .ba,.k-ba,.k-vid,.jobs,.lb,.
   --hs:#FF883C 0%,#C60A0A 15%,#8A0D0C 30%,#43050B 47%,#190204 62%,rgba(0,0,0,0) 76%;color:var(--t3)}
 html[data-theme=light]:not(#_) :is(.plot,.k-ban,.cp .ba,.k-ba,.k-vid,.jobs){box-shadow:0 30px 70px -40px rgba(17,20,24,.55)}
 html[data-theme=light]:not(#_) .jobs{border-color:#1b1b1b}
-html[data-theme=light]:not(#_) .ch .vis:has(>img.gif){background:#000;border-radius:var(--cut);overflow:hidden;box-shadow:0 30px 70px -40px rgba(17,20,24,.6)}
-html[data-theme=light]:not(#_) .ch .vis .loupe{background:#030303;border-radius:var(--cut);overflow:hidden;box-shadow:0 30px 70px -40px rgba(17,20,24,.6)}
 html[data-theme=light]:not(#_) .lb{background:rgba(10,11,13,.94)}
 
 /* ---------- logos & images ---------- */
@@ -980,9 +978,9 @@ html[data-theme=light]:not(#_) .lab{color:#5E636B}
 html[data-theme=light]:not(#_) .lab .idx{color:#C8170F}
 
 /* ---------- glass nav ---------- */
-html[data-theme=light].gl-scr:not(#_) .nav{background-color:rgba(250,251,252,.76)!important;background-image:none!important;
-  -webkit-backdrop-filter:blur(22px) saturate(180%)!important;backdrop-filter:blur(22px) saturate(180%)!important;
-  border-color:rgba(18,22,28,.09)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 34px -20px rgba(17,20,24,.32)!important}
+html[data-theme=light].gl-scr:not(#_) .nav{background-color:rgba(246,247,249,.46)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 60%)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(190%) brightness(1.05)!important;backdrop-filter:blur(20px) saturate(190%) brightness(1.05)!important;
+  border-color:rgba(255,255,255,.7)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(18,22,28,.06),0 0 0 1px rgba(18,22,28,.06),0 14px 34px -20px rgba(17,20,24,.3)!important}
 html[data-theme=light]:not(#_) .nav .ln{color:#4A4F57}
 html[data-theme=light]:not(#_) .nav .ln:hover{color:#121316}
 html[data-theme=light]:not(#_) .nav .ln.on,html[data-theme=light]:not(#_) .nav .ln[aria-current]{color:#B3121F}
@@ -1043,9 +1041,6 @@ html[data-theme=light]:not(#_) .hero .tag{text-shadow:0 0 18px rgba(237,238,240,
 @keyframes forge-l{0%{-webkit-text-fill-color:#E8692E;color:#E8692E}100%{-webkit-text-fill-color:#B3121F;color:#B3121F}}
 html[data-theme=light].u-forge:not(#_) .red-word.heat-on{animation-name:forge-l}
 
-/* ---------- page transition: ember sweep into steel paper ---------- */
-html[data-theme=light]:not(#_) .pt-cv{background:linear-gradient(135deg,#F07A3A 0,#D8261A 7%,#B3121F 15%,#8C0B16 19.5%,#EDEEF0 20.5%,#EDEEF0 100%)!important}
-html[data-theme=light]:not(#_) .pt-f{background:#EDEEF0!important}
 
 /* ---------- dark-only atmosphere off ---------- */
 html[data-theme=light]:not(#_) canvas.dust{display:none!important}
@@ -1066,15 +1061,13 @@ html[data-theme=light]:not(#_) .cp .eff-row:last-child .eff-fill{background:line
 /* =====================================================================
    COMPANY HERO STAGES · light studio instead of black boxes
    ===================================================================== */
-/* shared studio sweep: lit from above, steel falling off to the edges */
+/* no frames: like dark mode, the parts float on the page; only their own shadows ground them */
 html[data-theme=light]:not(#_) .ch .vis:has(>img.gif),
-html[data-theme=light]:not(#_) .k-ba{
-  background:radial-gradient(120% 95% at 50% 30%,#FDFDFD 0%,#EFF1F3 38%,#DDE0E4 72%,#CDD1D6 100%)!important;
-  border:1px solid #D3D7DC!important;box-shadow:inset 0 1px 0 #fff,0 30px 60px -38px rgba(17,20,24,.38)!important}
+html[data-theme=light]:not(#_) .ch .vis .loupe{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html[data-theme=light]:not(#_) .ch .vis:has(>img.gif){overflow:visible}
 /* FE: cut-out render sits on the sweep with a soft contact shadow */
 html[data-theme=light]:not(#_) .ch .vis img.gif{filter:drop-shadow(0 28px 22px rgba(17,20,24,.22)) drop-shadow(0 4px 6px rgba(17,20,24,.12))!important}
 /* DE: 3D scene draws its own studio; frame it to match */
-html[data-theme=light]:not(#_) .ch .vis .loupe{background:#C9CDD3!important;border:1px solid #D3D7DC!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 30px 60px -38px rgba(17,20,24,.38)!important}
 html[data-theme=light]:not(#_) .de3d-btn{background:rgba(255,255,255,.78)!important;border:1px solid rgba(18,22,28,.12)!important;color:#121316!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 20px -12px rgba(17,20,24,.35)}
 html[data-theme=light]:not(#_) .de3d-btn i{background:#C8170F;box-shadow:0 0 0 0 rgba(200,23,15,.45)}
 html[data-theme=light]:not(#_) .de3d-btn:hover{border-color:rgba(200,23,15,.5)!important}
@@ -1139,10 +1132,61 @@ html[data-theme=light]:not(#_) .mapx .cur-x{stroke:#121316}
    ===================================================================== */
 html[data-theme=light]:not(#_) .foot .fw img{filter:grayscale(1) brightness(.5) contrast(1.4) drop-shadow(0 10px 14px rgba(17,20,24,.16))}
 html[data-theme=light].u-sheen:not(#_) .foot .fw::after{background:linear-gradient(100deg,transparent 43%,rgba(255,255,255,.75) 50%,transparent 57%) no-repeat;background-size:280% 100%;background-position:calc(110% - var(--sp,0) * 120%) 0;mix-blend-mode:normal!important}
-html[data-theme=light]:not(#_) .pt-bl{display:none!important}
 
 html[data-theme=light]:not(#_) .jc-go i{background:rgba(255,255,255,.18)!important;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 html[data-theme=light]:not(#_) .jcard:hover .jc-go i{background:rgba(255,255,255,.28)!important}
 html[data-theme=light]:not(#_) .nav .chip.here{background:#B3121F!important;border-color:#8C0B16!important;color:#fff!important}
 html[data-theme=light]:not(#_) .nav .chip.here b{color:#fff}
 html[data-theme=light]:not(#_) :is(.soc a,.fsoc a):hover{background:#B3121F!important;border-color:#8C0B16!important;color:#fff!important;box-shadow:0 8px 16px -8px rgba(140,11,22,.5)!important}
+
+/* restoration slider keeps its frame (it is framed in dark too): parts on a lit studio sweep */
+html[data-theme=light]:not(#_) .k-ba{background:radial-gradient(120% 95% at 50% 30%,#FDFDFD 0%,#EFF1F3 38%,#DDE0E4 72%,#CDD1D6 100%)!important;border:1px solid #D3D7DC!important;box-shadow:inset 0 1px 0 #fff,0 30px 60px -38px rgba(17,20,24,.38)!important}
+
+/* =====================================================================
+   FAPL LINE ART · technical drawing on paper: graphite lines, machined
+   light bodies, amber light, a real floor shadow (inline SVG colours overridden)
+   ===================================================================== */
+html[data-theme=light]:not(#_) .art .dw{stroke:#1F2226}
+html[data-theme=light]:not(#_) .art .d{stroke:#6A7079}
+html[data-theme=light]:not(#_) .art .cl{stroke:#B4BAC1}
+html[data-theme=light]:not(#_) .art .dr{stroke:#C8170F}
+html[data-theme=light]:not(#_) .art .fillk{fill:#8E959E}
+html[data-theme=light]:not(#_) .art .belt-mv{stroke:#868D96}
+html[data-theme=light]:not(#_) .art .box{fill:rgba(232,120,40,.2);stroke:#D9601C}
+html[data-theme=light]:not(#_) .tbch .edge{filter:drop-shadow(0 0 2px rgba(200,23,15,.35))}
+html[data-theme=light][data-fa=refined]:not(#_) .tbch{filter:drop-shadow(0 18px 24px rgba(17,20,24,.12))}
+/* conveyor sections: light machined body */
+html[data-theme=light]:not(#_) .art [id$="st"] stop:nth-child(1){stop-color:#C4C9CF}
+html[data-theme=light]:not(#_) .art [id$="st"] stop:nth-child(2){stop-color:#AEB4BC}
+html[data-theme=light]:not(#_) .art [id$="st"] stop:nth-child(3){stop-color:#99A0A9}
+/* trailer interior: pale steel, slightly deeper toward the back */
+html[data-theme=light]:not(#_) .art [id$="ti"] stop:nth-child(1){stop-color:#B9BEC5}
+html[data-theme=light]:not(#_) .art [id$="ti"] stop:nth-child(2){stop-color:#C8CCD2}
+html[data-theme=light]:not(#_) .art [id$="ti"] stop:nth-child(3){stop-color:#D5D9DE}
+/* work light: an amber cone instead of a peach haze */
+html[data-theme=light]:not(#_) .art [id$="lc"] stop:nth-child(1){stop-color:#FFB24A;stop-opacity:.55}
+html[data-theme=light]:not(#_) .art [id$="lc"] stop:nth-child(2){stop-color:#FF9A3D;stop-opacity:.16}
+html[data-theme=light]:not(#_) .art [id$="lc"] stop:nth-child(3){stop-color:#FF9A3D;stop-opacity:0}
+/* under-glow becomes a soft floor shadow */
+html[data-theme=light]:not(#_) .art [id$="eg"] stop:nth-child(1){stop-color:#121316;stop-opacity:.2}
+html[data-theme=light]:not(#_) .art [id$="eg"] stop:nth-child(2){stop-color:#121316;stop-opacity:.07}
+html[data-theme=light]:not(#_) .art [id$="eg"] stop:nth-child(3){stop-color:#121316;stop-opacity:0}
+/* size diagram: hatched fixed body in graphite on white, dashed trailer outline */
+html[data-theme=light]:not(#_) #strp rect:nth-child(1){fill:#B7BDC4}
+html[data-theme=light]:not(#_) #strp rect:nth-child(2){fill:#959CA5}
+html[data-theme=light]:not(#_) svg:has(#strp) rect[stroke="#2a2a2a"]{stroke:#9AA0A7}
+html[data-theme=light]:not(#_) svg:has(#strp) text.dt{fill:#5E636B!important}
+html[data-theme=light]:not(#_) .tbcd .base{stroke:#1F2226}
+html[data-theme=light]:not(#_) .tbcd .sec{fill:#D3D7DC;stroke:#D9601C}
+html[data-theme=light]:not(#_) .tbcd .sec.ext{stroke:#C8170F;fill:rgba(255,154,61,.08)}
+html[data-theme=light]:not(#_) .tbcd .mdl{fill:#121316;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+html[data-theme=light]:not(#_) .tbcd .belt2{stroke:#9AA0A7}
+html[data-theme=light]:not(#_) .tbcd .dim{stroke:#868D96}
+html[data-theme=light]:not(#_) .tbcd .dt{fill:#3B3F45}
+html[data-theme=light]:not(#_) .tbcd .dt.r{fill:#C4520E}
+html[data-theme=light]:not(#_) svg:has(#strp) rect[fill="#111"]{fill:#8E959E;stroke:#6A7079}
+
+/* readability: ember text darkened to pass 4.5:1 on paper; secondary text a notch stronger */
+:root[data-theme=light]:is(html):not(#_):not(#__){--t3:#33373D;--t4:#4F545C;--ember:#A9450B}
+html[data-theme=light]:not(#_) .hero .est b,html[data-theme=light]:not(#_) .est b{color:#A9450B}
+html[data-theme=light]:not(#_) .note{color:#B32400}

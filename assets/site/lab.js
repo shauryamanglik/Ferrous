@@ -171,18 +171,38 @@
   }
 
   /* ---------- the panel ---------- */
+  /* sandbox-only light lab: palette files, ring, wordmark, button concepts and colours */
+  function labLight(changed) { if (LIVE) return; var H = document.documentElement;
+    if (!document.getElementById('lightlab')) { var ref = document.querySelector('[data-href*="light.css"]'); if (ref) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.id = 'lightlab'; l.href = new URL(ref.getAttribute('data-href').replace(/light\.css(\?[^"]*)?$/, 'lightlab.css?v=' + Date.now()), location.href).href; document.head.appendChild(l); } }
+    if (changed === 'lth') { var want = st.lth === 'light'; if (want !== isLight()) { var t = document.querySelector('.thm'); if (t) t.click(); } return; }
+    var g = function (k, d) { return st[k] != null ? st[k] : d; };
+    H.setAttribute('data-lr', g('lr', '15')); if (g('lv', 'steel') === 'steel') H.removeAttribute('data-lv'); else H.setAttribute('data-lv', g('lv', 'steel')); H.setAttribute('data-lw', g('lw', 'now')); H.setAttribute('data-lk', g('lk', 'n')); H.setAttribute('data-lf', g('lf', 'alu')); H.setAttribute('data-la', g('la', 'red'));
+    H.setAttribute('data-lb', g('lb', 'A')); if (g('lc', 'red') === 'red') H.removeAttribute('data-lc'); else H.setAttribute('data-lc', g('lc', 'red'));
+    var p = g('lp', 'steel'), setPal = function () { var e = document.getElementById('lightcss'); if (!e) return; var base = e.href.replace(/light(-\w+)?\.css/, p === 'steel' ? 'light.css' : 'light-' + p + '.css'); if (e.href !== base) e.href = base; };
+    if (isLight()) setPal(); window.addEventListener('fg-theme', function () { setTimeout(setPal, 0); });
+  }
   function panel() {
     var w = document.createElement('div'); w.className = 'lab-p'; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Preview controls');
     var h = '<button class="lab-t" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Preview</span></button><div class="lab-b" hidden><div class="lab-h">Sandbox switches</div>';
-    OPTS.forEach(function (o) { h += '<label class="lab-r"><span>' + o.t + '</span><input type="checkbox" data-k="' + o.k + '"' + (val(o.k, o.d) ? ' checked' : '') + '><i></i></label>'; });
+    /* old options retired from the panel; their chosen values still apply */
     function seg(title, key, list, dflt) { var o = '<div class="lab-r lab-s"><span>' + title + '</span><div class="lab-seg" data-seg="' + key + '">'; list.forEach(function (p) { o += '<button type="button" data-v="' + p[0] + '" aria-pressed="' + (val(key, dflt) === p[0]) + '">' + p[1] + '</button>'; }); return o + '</div></div>'; }
-    h += seg('Less is more: headings', 'ha', HA, 'center') + seg('Layout density', 'dn', DN, 'normal') + seg('Detail labels (cards, careers)', 'lbl', LB, 'icon') + seg('Ring on scroll', 'rs', RS, 'fly') + seg('Ring brightness', 'rb', RB, 'n') + seg('Deepak hero', 'deh', DEH, 'model') + seg('Phone menu: sector label', 'mi', MI, 'right') + seg('Automations hero drawing', 'fa', FA, 'refined') + seg('Company hero layout', 'chl', CHL, 'stage') + seg('Corner style', 'shape', SH, 'cut') + seg('Glass (nav, buttons, chips)', 'gl', GL, 'blur') + seg('Page transition', 'pt', PT, 'wipe');
+    h += '<div class="lab-h">Light mode lab</div><p class="lab-note">Light-mode previews only. Dark mode is untouched by everything here.</p>';
+    h += seg('Theme', 'lth', [['dark', 'Dark'], ['light', 'Light']], isLight() ? 'light' : 'dark');
+    h += seg('Design direction', 'lv', [['steel', 'Steel paper (now)'], ['blueprint', 'Blueprint'], ['slate', 'Slate'], ['gallery', 'Gallery']], 'steel');
+    h += seg('Palette (Steel paper only)', 'lp', [['steel', 'Steel paper (now)'], ['white', 'Bright white'], ['warm', 'Warm concrete'], ['overcast', 'Overcast']], 'steel');
+    h += seg('Accents', 'la', [['red', 'Red (now)'], ['amber', 'Red + amber gradients']], 'red');
+    h += seg('Hero ring strength', 'lr', [['72', '72% (live)'], ['30', '30%'], ['22', '22%'], ['15', '15%'], ['10', '10%']], '15');
+    h += seg('Ring finish', 'lf', [['alu', 'Aluminium (now)'], ['gun', 'Gunmetal']], 'alu');
+    h += seg('Ring contrast', 'lk', [['n', 'Normal'], ['high', 'High'], ['extra', 'Extra']], 'n');
+    h += seg('Hero wordmark', 'lw', [['now', 'Dark chrome (now)'], ['darker', 'Darker'], ['darkest', 'Darkest']], 'now');
+    h += seg('Red button', 'lb', [['A', 'A Machined (live)'], ['G', 'G Heat bar'], ['H', 'H Stamped steel'], ['I', 'I Tag ticket'], ['J', 'J Molten rise'], ['K', 'K Cut + rivets'], ['L', 'L Red glass']], 'A');
+    h += seg('Button colour (A)', 'lc', [['red', 'Ferrous red'], ['signal', 'Signal red'], ['oxblood', 'Oxblood'], ['ember', 'Ember'], ['amberred', 'Amber to red'], ['graphite', 'Graphite'], ['gunmetal', 'Gunmetal']], 'red');
     h += '<button class="lab-x" type="button">Reset to defaults</button></div>';
     w.innerHTML = h; document.body.appendChild(w);
     var t = w.querySelector('.lab-t'), b = w.querySelector('.lab-b');
     t.addEventListener('click', function () { var o = b.hidden; b.hidden = !o; t.setAttribute('aria-expanded', o); });
     w.addEventListener('change', function (e) { var k = e.target.getAttribute('data-k'); if (!k) return; st[k] = e.target.checked ? 1 : 0; save(); apply(); });
-    w.querySelectorAll('[data-seg] button').forEach(function (x) { x.addEventListener('click', function () { var g = x.parentNode, key = g.getAttribute('data-seg'); st[key] = x.getAttribute('data-v'); save(); apply(); g.querySelectorAll('button').forEach(function (y) { y.setAttribute('aria-pressed', y === x); }); }); });
+    w.querySelectorAll('[data-seg] button').forEach(function (x) { x.addEventListener('click', function () { var g = x.parentNode, key = g.getAttribute('data-seg'); st[key] = x.getAttribute('data-v'); save(); apply(); labLight(key); g.querySelectorAll('button').forEach(function (y) { y.setAttribute('aria-pressed', y === x); }); }); });
     w.querySelector('.lab-x').addEventListener('click', function () { st = {}; save(); apply(); w.querySelectorAll('input[data-k]').forEach(function (i) { var o = OPTS.filter(function (z) { return z.k === i.getAttribute('data-k'); })[0]; i.checked = !!o.d; }); w.querySelectorAll('[data-seg]').forEach(function (g) { var d = { pt: 'wipe', lbl: 'icon', rs: 'fly', rb: 'n', gl: 'blur', dn: 'normal', ha: 'center', deh: 'model', mi: 'right', fa: 'refined', shape: 'cut', chl: 'stage' }[g.getAttribute('data-seg')]; g.querySelectorAll('button').forEach(function (y) { y.setAttribute('aria-pressed', y.getAttribute('data-v') === d); }); }); });
   }
 
@@ -428,13 +448,21 @@
   /* ---------- light / dark theme (default dark) ---------- */
   var INV = ['0cbd82dc994d5d', '1c8f61d1952f26', '491336e30561fa', '612337037a81be', '69a42cd837ee5f', '798e32209fc6ab', '93ef8baf9ea5d5', '9bea3325d0d9df', 'cf56a290bf5c6e', 'dab927a7019fdb', 'dabd0fdbf95242', 'df0199fe9f9108', 'eb4bf6e9524437', 'ffab106d6046de'];
   /* light theme: swap dark-backdrop renders for cut-out versions (only fetched in light mode) */
-  var LSWAP = ['4e4bd4e9b0b3ab', 'df2429aa29e418', '2c57ebb5862167', 'bb4bc0affac10f'];
-  function swapMedia() { var L = isLight(); document.querySelectorAll('img').forEach(function (i) { var s = i.getAttribute('src') || ''; for (var k = 0; k < LSWAP.length; k++) { var h = LSWAP[k];
+  var LSWAP = ['4e4bd4e9b0b3ab', 'df2429aa29e418', '2c57ebb5862167', 'bb4bc0affac10f',
+    /* client logos with white lettering on transparency: graphite lettering in light */
+    /* gunmetal ring (nav mark, hero fallback) */ '7432452909df81', '6108a342015e0d',
+    '1ab807230f59aa', 'eefac1d1f260ce', '1feb9d5ddae134', 'f98702634bd4d6', '812e910247d398', '9560dbfe8303b5', 'b5e572cb64174c', 'e7b8d08b5477ab', '4857393460cbd9', 'b528bb23eabfaf'];
+  function swapImg(i, L) { var s = i.getAttribute('src') || '';
+    if (!L) { if (i.dataset.osrc && /-l\.webp/.test(s)) { i.setAttribute('src', i.dataset.osrc); } return; }
+    for (var k = 0; k < LSWAP.length; k++) { var h = LSWAP[k], m = s.match(new RegExp(h + '\\.(webp|png)'));
+      if (m) { i.dataset.osrc = s; i.setAttribute('src', s.replace(m[0], h + '-l.webp')); return; } } }
+  function swapMedia(root) { var L = isLight(); (root && root.querySelectorAll ? root : document).querySelectorAll('img').forEach(function (i) { swapImg(i, L); }); }
+  function swapMediaOld() { var L = isLight(); document.querySelectorAll('img').forEach(function (i) { var s = i.getAttribute('src') || ''; for (var k = 0; k < LSWAP.length; k++) { var h = LSWAP[k];
       if (L && s.indexOf(h + '.webp') > -1) { i.setAttribute('src', s.replace(h + '.webp', h + '-l.webp')); return; }
       if (!L && s.indexOf(h + '-l.webp') > -1) { i.setAttribute('src', s.replace(h + '-l.webp', h + '.webp')); return; } } }); }
   window.addEventListener('fg-theme', swapMedia);
   function isLight() { return document.documentElement.getAttribute('data-theme') === 'light'; }
-  function markInv(root) { if (!isLight()) return; (root || document).querySelectorAll('img').forEach(function (i) { var s = i.getAttribute('src') || ''; for (var k = 0; k < INV.length; k++) if (s.indexOf(INV[k]) > -1) { i.classList.add('lt-inv'); return; } }); }
+  function markInv(root) { if (!isLight()) return; swapMedia(root); (root || document).querySelectorAll('img').forEach(function (i) { var s = i.getAttribute('src') || ''; for (var k = 0; k < INV.length; k++) if (s.indexOf(INV[k]) > -1) { i.classList.add('lt-inv'); return; } }); }
   function lightCss(cb) { var e = document.getElementById('lightcss'); if (e) { if (e.sheet) cb(); else e.addEventListener('load', cb, { once: true }); return; }
     var l = document.querySelector('[data-href*="light.css"]'); if (!l) return; e = document.createElement('link'); e.rel = 'stylesheet'; e.id = 'lightcss'; e.href = new URL(l.getAttribute('data-href'), location.href).href; e.onload = cb; document.head.appendChild(e); }
   var SUN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="th-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g><path class="th-moon" d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg>';
@@ -443,7 +471,10 @@
     function apply(light) { if (light) H.setAttribute('data-theme', 'light'); else H.removeAttribute('data-theme'); try { localStorage.setItem('fg-theme', light ? 'light' : 'dark'); } catch (e) {}
       var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', light ? '#ffffff' : '#000000');
       if (light) markInv(); document.querySelectorAll('.thm').forEach(label); window.dispatchEvent(new CustomEvent('fg-theme', { detail: light ? 'light' : 'dark' })); }
-    function toggle(ev) { var light = !isLight(), b = ev.currentTarget, r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var switching = false;
+    function toggle(ev) { if (switching) return; switching = true; setTimeout(function () { switching = false; }, 1200);
+      var light = !isLight(), b = ev.currentTarget, r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      document.querySelectorAll('.thm').forEach(function (t) { t.classList.toggle('th-go', light); t.classList.toggle('th-back', !light); });   // instant icon feedback
       var go = function () { var red = matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!document.startViewTransition || red) { apply(light); return; }
         H.classList.add('thm-vt'); var t = document.startViewTransition(function () { apply(light); });
@@ -451,10 +482,14 @@
         t.finished.then(function () { H.classList.remove('thm-vt'); }, function () { H.classList.remove('thm-vt'); }); };
       if (light) lightCss(go); else go(); }
     function make(cls, withText) { var b = document.createElement('button'); b.type = 'button'; b.className = 'thm ' + cls; b.innerHTML = SUN + (withText ? '<span class="th-t"></span>' : ''); label(b); b.addEventListener('click', toggle); return b; }
+    // warm the light stylesheet once the page is idle, so the first switch is instant (its rules are scoped, so nothing changes in dark)
+    var warm = function () { if (!isLight()) lightCss(function () {}); };
+    var warmLater = function () { if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 2500); };
+    if (document.readyState === 'complete') warmLater(); else addEventListener('load', warmLater);
     var w = document.querySelector('.nav>.wrap'); if (w && !w.querySelector('.thm')) { var q = w.querySelector(':scope>.btn-p') || w.querySelector('.burger'); w.insertBefore(make('thm-nav'), q); }
     var mn = document.getElementById('mnav'); if (mn && !mn.querySelector('.thm')) mn.appendChild(make('thm-m', true));
     if (isLight()) { markInv(); new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.target.tagName === 'IMG') markInv(m.target.parentNode); else m.addedNodes.forEach(function (n) { if (n.querySelectorAll) markInv(n); }); }); }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['src'] }); }
     else window.addEventListener('fg-theme', function once() { new MutationObserver(function (ms) { if (isLight()) ms.forEach(function (m) { markInv(m.target.parentNode || document); }); }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['src'] }); window.removeEventListener('fg-theme', once); }); }
-  function init() { themeUi(); swapMedia(); scr(); cpReady = true; copySwap(); icons(); if (!LIVE) panel(); revealNet(); glassSync(); glueArrows(); spotSetup(); metaRow(); facts(); mapTags(); svgArrows(); edges(); sparks(); sheen(); menuPlus(); ideas2(); brandGate(); chipNav(); ideas3(); }
+  function init() { themeUi(); swapMedia(); scr(); cpReady = true; copySwap(); icons(); if (!LIVE) { panel(); labLight(); } revealNet(); glassSync(); glueArrows(); spotSetup(); metaRow(); facts(); mapTags(); svgArrows(); edges(); sparks(); sheen(); menuPlus(); ideas2(); brandGate(); chipNav(); ideas3(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

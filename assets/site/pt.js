@@ -9,11 +9,13 @@
   // either a tiny gradient tile scaled by the GPU or one feathered cover layer, so it stays smooth on slow phones.
   var COVER = 'linear-gradient(135deg,#f0461c 0,#d8261a 14%,#b3121a 30%,#850b10 50%,#4a0508 74%,#1c0103 100%)';
   var FEATHER = 'linear-gradient(135deg,transparent 0,#000 19%,#000 81%,transparent 100%)';
-  var GEO = 'position:fixed;left:-35vw;top:-35vh;width:170vw;height:170vh;pointer-events:none;background:' + COVER + ';-webkit-mask-image:' + FEATHER + ';mask-image:' + FEATHER + ';';
-  var css = '' +
+  // light theme: the same wipe, only the far end of the gradient settles into steel paper instead of black
+  var LCOVER = 'linear-gradient(135deg,#f0461c 0,#d8261a 14%,#b3121a 30%,#9a0e18 44%,#c9ccd1 60%,#e4e6e9 70%,#EDEEF0 80%,#EDEEF0 100%)';
+  var GEO = 'position:fixed;left:-35vw;top:-35vh;width:170vw;height:170vh;pointer-events:none;background:var(--ptc);-webkit-mask-image:' + FEATHER + ';mask-image:' + FEATHER + ';';
+  var css = ':root{--ptc:' + COVER + ';--ptf:#000}html[data-theme=light]{--ptc:' + LCOVER + ';--ptf:#EDEEF0}' +
     '.pt-cv{' + GEO + 'z-index:2147483600;will-change:transform,opacity;backface-visibility:hidden}' +
     '.pt-bl{position:fixed;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;z-index:2147483601;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}' +
-    '.pt-f{position:fixed;inset:0;z-index:2147483600;pointer-events:none;background:#000;opacity:0;transition:opacity .3s ease}.pt-f.on{opacity:1}' +
+    '.pt-f{position:fixed;inset:0;z-index:2147483600;pointer-events:none;background:var(--ptf);opacity:0;transition:opacity .3s ease}.pt-f.on{opacity:1}' +
     // the arrival cover is pixel-identical to the leaving cover, so the hand-over between pages has no jump
     'html.pt-cover::after{content:""!important;' + GEO.replace(/;/g, '!important;') + 'z-index:2147483599!important;visibility:visible!important;display:block!important;opacity:1!important;animation:none!important;-webkit-mask-image:' + FEATHER + '!important}' +
     // retire the site\'s older built-in ember cover so a page change never plays twice

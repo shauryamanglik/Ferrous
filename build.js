@@ -108,7 +108,8 @@ write('careers/index.html', page({
   title: `Careers | Ferrous Group | Heavy Engineering Jobs in Chandrapur &amp; Pune`,
   ogTitle: 'Careers | Ferrous Group',
   desc: `${N} open ${N === 1 ? 'role' : 'roles'} at Ferrous Group. Heavy engineering, fabrication, commercial and automation jobs at Tadali MIDC Chandrapur and MIDC Chakan Pune. Apply online or walk in.`,
-  url: SITE + '/careers', main: hub
+  url: SITE + '/careers', main: hub,
+  ld: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Open roles at Ferrous Group', numberOfItems: N, itemListElement: JOBS.map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + jobUrl(j), name: plain(j.title) + ', ' + co(j).name + ', ' + co(j).shortLocation })) })}</script>\n`
 }));
 
 /* ---------------- job pages ---------------- */
@@ -126,7 +127,14 @@ function jobPage(j) {
     datePosted: j.posted,
     employmentType: j.employmentType || 'FULL_TIME',
     hiringOrganization: { '@type': 'Organization', name: c.name, sameAs: SITE + c.path,
-      logo: 'https://raw.githubusercontent.com/shauryamanglik/Ferrous/main/Ferrous%20Logos/Ferrous%20Circle.png' },
+      logo: SITE + '/Ferrous%20Logos/Ferrous%20Circle.png' },
+    url: SITE + jobUrl(j),
+    industry: c.sector,
+    responsibilities: (j.responsibilities || []).map(r => plain(r.t) + ': ' + plain(r.d)).join(' '),
+    qualifications: (j.mustHave || []).map(plain).join('; '),
+    skills: [...(j.mustHave || []), ...(j.niceToHave || [])].map(plain).join('; '),
+    experienceRequirements: plain(j.experience || ''),
+    jobBenefits: (j.benefits || []).map(b => plain(b.t)).join(', '),
     jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress',
       streetAddress: c.streetAddress, addressLocality: c.locality, addressRegion: c.region,
       postalCode: c.postalCode, addressCountry: 'IN' } },
@@ -181,7 +189,7 @@ function jobPage(j) {
     ogTitle: `${t} | ${esc(c.name)}`,
     desc: `${esc(plain(j.summary))} ${esc(c.shortLocation)}.${pay ? ' ' + esc(pay) + '.' : ''} Apply online or walk in.`,
     url: SITE + jobUrl(j),
-    ld: `<script type="application/ld+json">\n${JSON.stringify(ld)}\n</script>\n`,
+    ld: `<script type="application/ld+json">\n${JSON.stringify(ld)}\n</script>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Ferrous Group', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Careers', item: SITE + '/careers' }, { '@type': 'ListItem', position: 3, name: plain(j.title), item: SITE + jobUrl(j) }] })}</script>\n`,
     main: `<main class="show" id="main" data-view="careers/${j.slug}" data-title="${t} | Careers | Ferrous Group">${hero}${body}${apply}${walk}${more}${COPY.next}<div class="j-sticky"><div><b>${t}</b><span>${esc(c.name)}</span></div><a class="btn btn-p" href="#apply">Apply <span class="ar">&rarr;</span></a></div></main>`
   });
 }
@@ -228,3 +236,18 @@ JOBS.forEach(j => console.log(`    ${j.title}  ->  ${jobUrl(j)}`));
 const off = DATA.jobs.length - JOBS.length;
 if (off) console.log(`  ${off} not live, excluded everywhere.`);
 console.log('');
+
+/* ---------------- llms.txt: plain summary for AI search and assistants ---------------- */
+{
+  const L = [];
+  L.push('# Ferrous Group', '', '> Heavy engineering, fabrication and automation group from Chandrapur and Pune, Maharashtra, India, since 1985. Three companies: Ferrous Engineering (cement and steel plant fabrication, reconditioning, machining), Deepak Engineering (power plant spares and defence components) and Ferrous Automations Pvt. Ltd. (telescopic belt conveyors and industrial automation).', '');
+  L.push('## Companies', '');
+  Object.values(companies).forEach(c => L.push(`- [${c.name}](${SITE}${c.path}): ${c.sector}. ${c.streetAddress}, ${c.locality}, ${c.region} ${c.postalCode}. Phone ${c.phoneDisplay}.`));
+  L.push('', '## Careers', '', `Ferrous Group is hiring. ${JOBS.length} open ${JOBS.length === 1 ? 'role' : 'roles'}. All openings: ${SITE}/careers. Email: ${config.careersEmail}. Walk-in interviews ${config.walkIn.days}, ${config.walkIn.time}.`, '');
+  JOBS.forEach(j => { const c = co(j), pay = salaryText(j);
+    L.push(`### [${plain(j.title)}](${SITE}${jobUrl(j)})`, `- Company: ${c.name} (${c.sector})`, `- Location: ${c.shortLocation}, Maharashtra, India. Workplace: ${plain(j.workplace)}`, `- Type: ${typeLabel(j.employmentType)}. Experience: ${plain(j.experience)}${pay ? '. Salary: ' + plain(pay) : ''}`, j.posted ? `- Posted: ${j.posted}` : '', `- ${plain(j.summary)}`, `- Requirements: ${(j.mustHave || []).map(plain).join('; ')}`, '');
+  });
+  L.push('## Contact', '', `- Website: ${SITE}`, '- LinkedIn: https://www.linkedin.com/company/ferrousgroup', '');
+  fs.writeFileSync(path.join(ROOT, 'llms.txt'), L.filter((x, i, a) => !(x === '' && a[i - 1] === '')).join('\n'));
+  console.log('  llms.txt');
+}

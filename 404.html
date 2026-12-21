@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found | Ferrous Group</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="preload" href="/assets/fonts/nulshock-bd.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("fg-theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#fafafa"}}catch(e){}</script>
+<style>
+@font-face{font-family:'Nulshock';src:url(/assets/fonts/nulshock-bd.woff2) format('woff2'),url(assets/fonts/nulshock-bd.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Rajdhani';src:url(/assets/fonts/rajdhani-latin-700-normal.woff2) format('woff2'),url(assets/fonts/rajdhani-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(/assets/fonts/space-grotesk-latin-400-normal.woff2) format('woff2'),url(assets/fonts/space-grotesk-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+html{color-scheme:dark;background:#000}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:#000;color:#fff;font-family:'Space Grotesk',system-ui,sans-serif;text-align:center;padding:24px}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle 52vmax at 0 0,rgba(255,136,60,.9) 0,rgba(198,10,10,.75) 14%,rgba(138,13,12,.55) 28%,rgba(67,5,11,.35) 44%,rgba(20,2,4,.15) 60%,transparent 76%);transform-origin:0 0;animation:dr 22s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate(3%,2%) scale(1.08);opacity:.82}}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:1;opacity:.07;animation:gr .9s steps(7) infinite;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes gr{20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}60%{transform:translate(-3%,8%)}80%{transform:translate(8%,2%)}}
+main{position:relative;z-index:2;max-width:640px}
+.ring{position:relative;width:clamp(150px,30vw,220px);aspect-ratio:1;margin:0 auto 30px}
+.ring img{width:100%;height:100%;opacity:.55;animation:sp 40s linear infinite;filter:drop-shadow(0 0 30px rgba(198,10,10,.25))}
+@keyframes sp{to{transform:rotate(360deg)}}
+.code{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(30px,6vw,44px)/1 'Nulshock',sans-serif;letter-spacing:.04em;background:linear-gradient(180deg,#fff 20%,#9a9a9a 60%,#e8e8e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.k{font:700 12.5px/1 'Rajdhani',sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#e0261b;margin:0 0 16px}
+h1{font:700 clamp(30px,6vw,54px)/1 'Nulshock',sans-serif;text-transform:uppercase;margin:0 0 16px}
+p{color:#a3a3a3;max-width:38ch;margin:0 auto 30px;font-size:15.5px;line-height:1.5}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+a{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;font:700 12.5px/1 'Rajdhani',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-decoration:none;border-radius:14px 0 14px 0;transition:transform .14s ease,border-color .2s,background .2s}
+a:active{transform:scale(.97)}
+.p{background:linear-gradient(180deg,#c3141f,#8a0d14);border:1px solid #d01e2c;box-shadow:0 10px 30px -10px rgba(198,10,10,.7)}
+.p:hover{background:linear-gradient(180deg,#d41a26,#9b0f17)}
+.s{border:1px solid #3a3a3a;background:rgba(255,255,255,.02)}
+.s:hover{border-color:#777}
+a:focus-visible{outline:2px solid #ff883c;outline-offset:3px}
+.links{margin-top:34px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.links a{min-height:auto;padding:0;border:0;background:none;color:#8d8d8d;font-size:11.5px;letter-spacing:.24em}
+.links a:hover{color:#fff}
+@media (prefers-reduced-motion:reduce){.glow,.grain,.ring img{animation:none}}
+
+.ring img{animation:spin 48s linear infinite;filter:drop-shadow(0 18px 40px rgba(198,10,10,.25))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{transition:transform .9s cubic-bezier(.22,1,.36,1)}
+main>*{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+main>*:nth-child(2){animation-delay:.08s}main>*:nth-child(3){animation-delay:.14s}main>*:nth-child(4){animation-delay:.2s}main>*:nth-child(5){animation-delay:.26s}main>*:nth-child(6){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.glow{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.cta a{transition:transform .35s cubic-bezier(.3,1.5,.45,1),box-shadow .35s,border-color .3s,background-color .3s}
+.cta a:hover{transform:translateY(-2px)}.cta a:active{transform:scale(.96)}
+.links a{transition:color .25s}.links a:hover{color:#fff}
+@media (prefers-reduced-motion:reduce){.ring img,main>*{animation:none}}
+
+/* light theme (follows the site toggle) */
+html[data-theme=light]{color-scheme:light;background:#fafafa}
+html[data-theme=light] body{background:#fafafa;color:#0f0f0f}
+html[data-theme=light] .glow{background:radial-gradient(circle 52vmax at 0 0,rgba(255,136,60,.55) 0,rgba(198,10,10,.32) 16%,rgba(198,10,10,.12) 34%,rgba(255,220,214,.2) 52%,transparent 74%)}
+html[data-theme=light] .grain{opacity:.035;filter:invert(1)}
+html[data-theme=light] .ring img{opacity:.8}
+html[data-theme=light] .code{background-image:linear-gradient(180deg,#111 20%,#555 60%,#222)}
+html[data-theme=light] .k{color:#c0160f}
+html[data-theme=light] p{color:#4a4a4a}
+html[data-theme=light] .s{color:#111;border-color:#cfcfcf;background:rgba(0,0,0,.02)}
+html[data-theme=light] .s:hover{border-color:#888}
+html[data-theme=light] .links a{color:#666}
+html[data-theme=light] .links a:hover{color:#000}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<main>
+  <div class="ring"><img src="/assets/icons/ring-256.png" alt="" width="256" height="256" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/icons/ring-256.png'}"><div class="code" aria-hidden="true">404</div></div>
+  <div class="k">Off the drawing</div>
+  <h1>Page not found</h1>
+  <p>This page moved or never existed. Everything we build is one click away.</p>
+  <div class="cta"><a class="p" href="/">Back to Ferrous Group <span aria-hidden="true">&rarr;</span></a><a class="s" href="/#contact">Contact us</a></div>
+  <nav class="links" aria-label="Companies"><a href="/fe">Ferrous Engineering</a><a href="/de">Deepak Engineering</a><a href="/fapl">Ferrous Automations</a><a href="/careers">Careers</a></nav>
+</main>
+<script>(function(){var r=document.querySelector('.ring'),g=document.querySelector('.glow');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;r.style.transform='perspective(800px) rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg)';if(g)g.style.transform='translate('+(x*60)+'px,'+(y*60)+'px)';},{passive:true});})();</script>
+</body>
+</html>

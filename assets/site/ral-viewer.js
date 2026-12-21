@@ -2,6 +2,8 @@
 import * as THREE from 'three';
 import {STLLoader} from 'three/addons/loaders/STLLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv=document.getElementById('ral3d');
@@ -69,11 +71,20 @@ if(cv){
   function personTexture(){const c=document.createElement('canvas');c.width=512;c.height=1024;drawWorker(c);const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t;}
   const PERSON_H=1.75;
   const DIA_K=1.22; // displayed number is the rotor diameter; the valve overall is ~22% bigger
-  const pTex=personTexture();
-  const PH=PERSON_H*1024/932, PW=PH*.5;
-  const person=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH),
-    new THREE.MeshBasicMaterial({map:pTex,transparent:true,opacity:.95,side:THREE.DoubleSide,depthWrite:false}));
-  person.position.y=PH/2-PH*40/1024;scene.add(person);
+  // a 1.75 m site worker: a detailed human drawn as a glowing contour figure, with a dimension line
+  const person=(()=>{const G=new THREE.Group();
+    (async()=>{const B=new URL('./3d/',import.meta.url).href;let buf;
+      try{const r=await fetch(B+'worker.glb');const ct=r.headers.get('content-type')||'';if(r.ok&&!/html|text/.test(ct))buf=await r.arrayBuffer();}catch(e){}
+      if(!buf||buf.byteLength<1000){const t=await (await fetch(B+'worker.json')).json();const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);buf=u.buffer;}
+      const gl=new GLTFLoader();gl.setMeshoptDecoder(MeshoptDecoder);const w=(await gl.parseAsync(buf,B)).scene;
+      w.scale.setScalar(1.75/.98);w.position.y=.49*1.75/.98;w.rotation.y=-Math.PI/2-.45;w.traverse(o=>{if(o.isMesh){o.material.envMapIntensity=.6;}});G.add(w);})().catch(e=>console.warn('worker',e));
+    const dm=new THREE.LineBasicMaterial({color:0xff3b30});
+    const dl=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(.42,0,0),new THREE.Vector3(.42,1.75,0),new THREE.Vector3(.36,0,0),new THREE.Vector3(.48,0,0),new THREE.Vector3(.36,1.75,0),new THREE.Vector3(.48,1.75,0)]);
+    dl.setIndex([0,1,2,3,4,5]);G.add(new THREE.LineSegments(dl,dm));
+    for(const [y,f] of [[1.75,-1],[0,1]]){const c=new THREE.Mesh(new THREE.ConeGeometry(.022,.07,10),new THREE.MeshBasicMaterial({color:0xff3b30}));c.position.set(.42,y+f*.035,0);if(f>0)c.rotation.z=Math.PI;G.add(c);}
+    G.rotation.y=.45;scene.add(G);return G;})();
+  const PH=0;
+
   const pLabel=(()=>{ // small "1.75 m" plate under person
     const c=document.createElement('canvas');c.width=256;c.height=64;
     const x=c.getContext('2d');x.fillStyle='#8e9099';x.font='600 34px Rajdhani,Arial';
@@ -111,7 +122,8 @@ if(cv){
   }
 
   const loader=new STLLoader();
-  loader.load('https://raw.githubusercontent.com/shauryamanglik/Ferrous/main/General%20Site%20Media/ral3d.stl',geo=>{
+  // model source: served from this site first (fast, no third-party hop), then the repo copy as a last resort
+  const onGeo=geo=>{
     geo.computeVertexNormals();geo.center();
     const mesh=new THREE.Mesh(geo,steelMat);
     const bb=new THREE.Box3().setFromObject(mesh);
@@ -120,7 +132,8 @@ if(cv){
     ralGroup.add(mesh);
     ready=true;loadEl.classList.add('done');
     setSize(+slider.value);
-  },undefined,()=>{ // fallback: procedural RAL
+  };
+  const procedural=()=>{ // fallback: procedural RAL
     fallback=true;
     const g=new THREE.Group();
     const body=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.62,48),steelMat);
@@ -131,7 +144,14 @@ if(cv){
     shaft.rotation.z=Math.PI/2;g.add(shaft);
     ralGroup.add(g);baseSize=1.12;ready=true;loadEl.classList.add('done');
     setSize(+slider.value);
-  });
+  };
+  const fromRepo=()=>loader.load('https://raw.githubusercontent.com/shauryamanglik/Ferrous/main/General%20Site%20Media/ral3d.stl',onGeo,undefined,procedural);
+  const fromSite=()=>loader.load('../General%20Site%20Media/ral3d.stl',onGeo,undefined,fromRepo);
+  const fromJson=(next)=>fetch('../assets/site/ral3d.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{   // preview copy (some preview hosts can't serve .stl)
+    const bin=atob(j.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);onGeo(loader.parse(u.buffer));
+  }).catch(next);
+  if(/(^|\.)ferrous\.co\.in$|\.vercel\.app$/.test(location.hostname))loader.load('../General%20Site%20Media/ral3d.stl',onGeo,undefined,fromRepo);   // real site: the .stl directly
+  else fromJson(fromSite);
 
   const slider=document.getElementById('v-range');
   const out=document.getElementById('v-out');
@@ -174,6 +194,6 @@ if(cv){
   controls.addEventListener('start',()=>{userTouched=true;if(cue)cue.classList.add('gone');});
   (function anim(){requestAnimationFrame(anim);
     if(!userTouched&&ready)ralGroup.rotation.y+=.0035;
-    person.quaternion.copy(cam.quaternion);person.rotation.x=0;person.rotation.z=Math.sin(performance.now()*.0011)*.012;person.position.y=PH/2-PH*40/1024+Math.sin(performance.now()*.0018)*.006;
+    {const t=performance.now()*.001;person.rotation.y=.45+Math.sin(t*.4)*.04;}
     controls.update();renderer.render(scene,cam);})();
 }

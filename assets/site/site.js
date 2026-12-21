@@ -191,8 +191,8 @@ function journey(v) {
   let cur = -1;
   jr._upd = () => {
     const line = $('.tl', jr), r = line.getBoundingClientRect();
-    line.style.setProperty('--tl', Math.min(1, Math.max(0, (innerHeight * .55 - r.top) / r.height)).toFixed(4));
-    let k = 0; items.forEach((t, i) => { const lit = t.getBoundingClientRect().top < innerHeight * .55; t.classList.toggle('lit', lit); if (lit) k = i; });
+    line.style.setProperty('--tl', Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height)).toFixed(4));
+    let k = 0; items.forEach((t, i) => { const lit = t.getBoundingClientRect().top < innerHeight * .6; t.classList.toggle('lit', lit); if (lit) k = i; });
     if (k !== cur) { cur = k; const it = items[k]; setYear(it.dataset.y); title.textContent = $('h3', it).textContent; title.classList.toggle('m', it.classList.contains('m'));
       items.forEach((t, i) => t.classList.toggle('cur', i === k)); rail.forEach((b, i) => { b.classList.toggle('on', i === k); b.classList.toggle('done', i < k); }); }
   };

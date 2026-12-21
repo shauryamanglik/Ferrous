@@ -962,3 +962,7 @@ html.thm-vt.gl-scr .nav{background-color:rgba(12,12,12,.9)!important}
 html.thm-vt.gl-scr[data-theme=light] .nav{background-color:rgba(244,245,247,.96)!important}
 html.thm-vt body.mopen .mnav{background-color:rgba(8,8,8,.97)!important}
 html.thm-vt[data-theme=light] body.mopen .mnav{background-color:rgba(236,237,240,.98)!important}
+/* DE before/after: small caption so it reads as real photos of one reconditioned part */
+.k-ba .ba-cap{position:absolute;top:24px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;pointer-events:none;
+  font-family:var(--data);font-weight:700;font-size:9.5px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+@media(max-width:820px){.k-ba .ba-cap{top:auto;bottom:12px;font-size:8.5px;letter-spacing:.12em}}

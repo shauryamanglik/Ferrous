@@ -1252,6 +1252,7 @@ html[data-theme=light]:not(#_):not(#__) .jobs .btn.btn-w .ar{background:rgba(255
 
 /* FE RAL viewer: the size readout carries an inline white colour */
 html[data-theme=light]:not(#_) #v-out{color:#121316!important}
+html[data-theme=light]:not(#_) .k-ba .ba-cap{color:#5E636B;text-shadow:none}
 
 /* chosen light-mode options (from the sandbox lab), Dec 2026 */
 html[data-theme=light][data-lr]:not(#a):not(#b) .ring3d.on{opacity:calc(var(--lr) * var(--rgfade,1))!important}

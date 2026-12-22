@@ -108,8 +108,8 @@ const hub = COPY.hub.replace('<main data-view', '<main class="show" id="main" da
   .replace('<iframe data-tally-src="https://tally.so/embed/KYbWpg', () => N ? gate() + '<iframe data-tally-src="https://tally.so/embed/KYbWpg' : '<iframe data-tally-src="https://tally.so/embed/KYbWpg');
 function gate() {
   const roles = JOBS.map(j => `<a href="${jobUrl(j)}#apply"><b>${esc(plain(j.title))}</b><span class="gq-m"><em>${esc(plain(j.workplace))}</em><s class="c">${esc(co(j).name)}</s>${/^remote$/i.test(String(j.workplace).trim()) ? '' : `<s class="l">${esc(co(j).locality || co(j).shortLocation)}</s>`}</span><i aria-hidden="true">&rarr;</i></a>`).join('');
-  return `<button type="button" class="gq-shield" aria-haspopup="dialog" aria-controls="gq" aria-label="Start the general application"></button>`
-    + `<div class="gq" id="gq" role="dialog" aria-modal="true" aria-labelledby="gq-t" hidden><div class="gq-bd" data-gq-close></div><div class="gq-card">`
+  return `<button type="button" class="gq-shield" aria-haspopup="dialog" aria-controls="gqm" aria-label="Start the general application"></button>`
+    + `<div class="gqm" id="gqm" role="dialog" aria-modal="true" aria-labelledby="gq-t" hidden><div class="gq-bd" data-gq-close></div><div class="gq-card">`
     + `<button type="button" class="gq-x" data-gq-close aria-label="Close">&times;</button>`
     + `<h3 id="gq-t">Check These Open <span class="red-word">Jobs</span> First</h3>`
     + `<p class="gq-s">If one matches you, apply for it directly. Your application goes straight to the team that is hiring.</p>`

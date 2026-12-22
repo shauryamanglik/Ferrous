@@ -514,7 +514,7 @@
   /* careers: general application gate. While roles are open, the first tap on the general form asks once
      whether one of them fits; "None of these fit" unlocks the form for the rest of the visit. */
   function genGate() {
-    var sh = document.querySelector('.gq-shield'), q = document.getElementById('gq'); if (!sh || !q) return;
+    var sh = document.querySelector('.gq-shield'), q = document.getElementById('gqm'); if (!sh || !q) return;
     var box = sh.parentNode, fr = box.querySelector('iframe'), last = null;
     document.body.appendChild(q);   // fixed overlay must not sit inside a transformed (revealed) ancestor
     var ok = function () { box.classList.add('gq-ok'); if (sh.parentNode) sh.remove(); try { sessionStorage.setItem('fg-gq', '1'); } catch (e) {} };

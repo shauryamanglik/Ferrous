@@ -951,6 +951,7 @@ html.thm-vt[data-theme=light]:is(html[data-theme=light],html[data-theme=light] *
 .gq-m:is(html[data-theme=light],html[data-theme=light] *) s.l:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){border-style:dashed}
 .gq-m:is(html[data-theme=light],html[data-theme=light] *) s.l:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *)::before{background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
 .gq-m:is(html[data-theme=light],html[data-theme=light] *) s.l:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){border:0;background:none}
+html[data-hx="1"]:is(html[data-theme=light],html[data-theme=light] *) .hero .gi:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){color:transparent!important;text-shadow:none!important;background-image:linear-gradient(100deg,#7e8793 0%,#151617 22%,#393e45 40%,#151617 58%,#7e8793 80%,#151617 100%);background-size:250% 100%;background-repeat:repeat-x;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hglow:is(html[data-theme=light],html[data-theme=light] *):not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){mix-blend-mode:multiply}
 .hgrain:is(html[data-theme=light],html[data-theme=light] *):not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* =====================================================================
@@ -1296,6 +1297,10 @@ html[data-theme=light]:not(#_) .gq-roles a:hover,html[data-theme=light]:not(#_) 
 html[data-theme=light]:not(#_) .gq-m s.c{background:rgba(18,22,28,.07);border-color:transparent;color:#2F3338}
 html[data-theme=light]:not(#_) .gq-m s.l{background:transparent;border-color:rgba(18,22,28,.2);color:#4F545C}
 html[data-theme=light]:not(#_) .gq-m s.l{border:0;background:none}
+
+/* home hero variant, light (switch data-hx="1"): no ember corner; tagline sheen in graphite and steel grey */
+html[data-theme=light][data-hx="1"]:not(#_):not(#__) .hero{background:transparent!important}
+html[data-theme=light][data-hx="1"]:not(#_):not(#__) .hero .gi{background-image:linear-gradient(100deg,#2A2E34 0%,#8E939B 22%,#3B3F46 40%,#8E939B 58%,#2A2E34 80%,#8E939B 100%)!important}
 
 /* chosen light-mode options (from the sandbox lab), Dec 2026 */
 html[data-theme=light][data-lr]:not(#a):not(#b) .ring3d.on{opacity:calc(var(--lr) * var(--rgfade,1))!important}

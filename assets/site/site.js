@@ -59,7 +59,7 @@ function dust(cv) {
   if (calm) return;
   const c = cv.getContext('2d'); let W, H, P = [], vis = true, raf = 0, ox = 0, oy = 0;
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const size = () => { const oW = W, oH = H; W = cv.clientWidth; H = cv.clientHeight; if (oW > 0 && oH > 0 && P.length && (oW !== W || oH !== H)) P.forEach(p => { p.x *= W / oW; p.y *= H / oH; }); cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); };
   const mk = s => { const z = .25 + Math.random() * .75; return { x: Math.random() * W, y: s ? Math.random() * H : H + 8, z, vy: -(.05 + Math.random() * .16) * z,
     ph: Math.random() * 6.28, r: (.45 + Math.random() * .85) * z * 1.35, e: Math.random() < .13, px: 0, py: 0 }; };
   size(); P = Array.from({ length: small() ? 38 : 132 }, () => mk(1));
@@ -77,8 +77,8 @@ function dust(cv) {
       p.px *= .96; p.py *= .96; x += p.px; y += p.py;
       const edge = Math.min(1, y / (H * .25), (H - y) / (H * .12));
       const a = Math.max(0, (.16 + .5 * p.z) * edge);
-      if (p.e) { const g = c.createRadialGradient(x, y, 0, x, y, p.r * 5); g.addColorStop(0, `rgba(255,160,100,${a * .5})`); g.addColorStop(1, 'rgba(198,10,10,0)');
-        c.fillStyle = g; c.beginPath(); c.arc(x, y, p.r * 5, 0, 6.3); c.fill(); c.fillStyle = `rgba(255,190,140,${a})`; }
+      if (p.e) { const g = c.createRadialGradient(x, y, 0, x, y, p.r * 5); const cm = document.documentElement.getAttribute('data-dcalm') === '1'; g.addColorStop(0, cm ? `rgba(235,238,242,${a * .35})` : `rgba(255,160,100,${a * .5})`); g.addColorStop(1, cm ? 'rgba(235,238,242,0)' : 'rgba(198,10,10,0)');
+        c.fillStyle = g; c.beginPath(); c.arc(x, y, p.r * 5, 0, 6.3); c.fill(); c.fillStyle = cm ? `rgba(240,242,245,${a * .85})` : `rgba(255,190,140,${a})`; }
       else c.fillStyle = `rgba(232,232,232,${a * .75})`;
       c.beginPath(); c.arc(x, y, p.r, 0, 6.3); c.fill();
       if (p.y < -10) P[i] = mk(0);

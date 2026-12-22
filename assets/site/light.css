@@ -931,6 +931,26 @@ html.thm-vt.gl-scr:is(html[data-theme=light],html[data-theme=light] *) .nav:not(
 html.thm-vt.gl-scr[data-theme=light]:is(html[data-theme=light],html[data-theme=light] *) .nav:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){background-color:rgba(26,28,31,0.96)!important}
 html.thm-vt:is(html[data-theme=light],html[data-theme=light] *) body.mopen .mnav:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){background-color:rgba(243,244,245,0.97)!important}
 html.thm-vt[data-theme=light]:is(html[data-theme=light],html[data-theme=light] *) body.mopen .mnav:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){background-color:rgba(30,33,36,0.98)!important}
+.fshell:is(html[data-theme=light],html[data-theme=light] *) .gq-shield:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){border:0;background:transparent}
+.fshell:is(html[data-theme=light],html[data-theme=light] *) .gq-shield:focus-visible:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){outline:2px solid var(--hot);outline-offset:4px}
+.gq-bd:is(html[data-theme=light],html[data-theme=light] *):not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){background:rgba(237,239,240,0.561)}
+.gq-card:is(html[data-theme=light],html[data-theme=light] *):not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){border:1px solid var(--hair2);border-radius:var(--cut);background:linear-gradient(180deg,#f7f8f8,#f2f3f4);box-shadow:0 40px 90px -30px rgba(17,20,24,0.22);color:var(--t2)}
+.gq-card:is(html[data-theme=light],html[data-theme=light] *):not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *)::before{background:linear-gradient(90deg,transparent,rgba(255,59,48,0.143),transparent)}
+.gq-x:is(html[data-theme=light],html[data-theme=light] *):not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){border:1px solid var(--hair2);border-radius:10px 0 10px 0;background:transparent;color:var(--t3)}
+.gq-x:hover:is(html[data-theme=light],html[data-theme=light] *):not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){color:#121314;border-color:#4a2a2a}
+.gq-card:is(html[data-theme=light],html[data-theme=light] *) h3:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){color:#121314}
+.gq-s:is(html[data-theme=light],html[data-theme=light] *):not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){color:var(--t3)}
+.gq-roles:is(html[data-theme=light],html[data-theme=light] *) a:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){border:1px solid var(--hair2);border-radius:12px 0 12px 0;text-decoration:none;background:linear-gradient(180deg,#f9f9fa,#f4f5f6)}
+.gq-roles:is(html[data-theme=light],html[data-theme=light] *) a b:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){color:#121314}
+.gq-m:is(html[data-theme=light],html[data-theme=light] *) em:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *),.gq-m:is(html[data-theme=light],html[data-theme=light] *) s:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){text-decoration:none;border:1px solid var(--hair2);border-radius:6px 0 6px 0;color:var(--t3)}
+.gq-m:is(html[data-theme=light],html[data-theme=light] *) em:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){color:#121314;border-color:rgba(255,59,48,0.45);background:rgba(224,37,27,0.031)}
+.gq-roles:is(html[data-theme=light],html[data-theme=light] *) a i:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){border-radius:50%;color:#fff;background:linear-gradient(180deg,#d8261a,#a8101e);box-shadow:inset 0 1px 0 rgba(17,20,24,0.013)}
+.gq-roles:is(html[data-theme=light],html[data-theme=light] *) a:hover:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *),.gq-roles:is(html[data-theme=light],html[data-theme=light] *) a:focus-visible:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){border-color:#4a2a2a;box-shadow:0 18px 36px -18px rgba(17,20,24,0.21);outline:none}
+@media (max-width:820px){.gq-card:is(html[data-theme=light],html[data-theme=light] *):not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){border-radius:16px 16px 0 0}}
+.gq-m:is(html[data-theme=light],html[data-theme=light] *) s.c:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){background:rgba(255,255,255,0.71);border-color:transparent;color:#2a2e33}
+.gq-m:is(html[data-theme=light],html[data-theme=light] *) s.l:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){border-style:dashed}
+.gq-m:is(html[data-theme=light],html[data-theme=light] *) s.l:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *)::before{background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
+.gq-m:is(html[data-theme=light],html[data-theme=light] *) s.l:not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){border:0;background:none}
 .hglow:is(html[data-theme=light],html[data-theme=light] *):not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){mix-blend-mode:multiply}
 .hgrain:is(html[data-theme=light],html[data-theme=light] *):not(:is(.plot,.k-ban,.ba,.k-ba,.k-vid,.jobs,.lb,.loupe,.ring3d) *){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* =====================================================================
@@ -1258,6 +1278,24 @@ html[data-theme=light]:not(#_) .k-ba .ba-cap{color:#5E636B;text-shadow:none}
 html[data-theme=light]:not(#_) .mapx circle[fill="#fff"]{fill:#C8170F;stroke:#fff;stroke-width:2.5px;paint-order:stroke;filter:drop-shadow(0 0 5px rgba(200,23,15,.55)) drop-shadow(0 1px 2px rgba(17,20,24,.35))}
 html[data-theme=light]:not(#_) .mapx :is(.rad,.hubR,.hub2){stroke:#C8170F;stroke-width:2.2px}
 html[data-theme=light]:not(#_) .mapx :is(.lbl,.lbl2){fill:#121316;paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-width:4px;stroke-linejoin:round}
+
+/* careers general application gate: light, matching the frosted plates, job cards and buttons of light mode */
+html[data-theme=light]:not(#_) .gq-bd{background:rgba(236,237,240,.6)}
+html[data-theme=light]:not(#_) .gq-card{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(246,247,249,.92));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(18,22,28,.07),0 40px 80px -30px rgba(17,20,24,.45);color:#33373D}
+html[data-theme=light]:not(#_) .gq-card::before{background:linear-gradient(90deg,transparent,rgba(200,23,15,.45),transparent)}
+html[data-theme=light]:not(#_) .gq-x{border-color:rgba(18,22,28,.14);color:#4F545C}
+html[data-theme=light]:not(#_) .gq-x:hover{color:#121316;border-color:rgba(200,23,15,.45)}
+html[data-theme=light]:not(#_) .gq-card h3{color:#121316}
+html[data-theme=light]:not(#_) .gq-s{color:#4F545C}
+html[data-theme=light]:not(#_) .gq-roles a{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.72));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(18,22,28,.07),0 8px 18px -14px rgba(17,20,24,.3)}
+html[data-theme=light]:not(#_) .gq-roles a b{color:#121316}
+html[data-theme=light]:not(#_) .gq-m s{color:#4F545C;border-color:rgba(18,22,28,.14);background:rgba(255,255,255,.6)}
+html[data-theme=light]:not(#_) .gq-m em{color:#A3101B;border-color:rgba(200,23,15,.35);background:rgba(200,23,15,.07)}
+html[data-theme=light]:not(#_) .gq-roles a i{background:linear-gradient(180deg,#C9161F,#A3101B)}
+html[data-theme=light]:not(#_) .gq-roles a:hover,html[data-theme=light]:not(#_) .gq-roles a:focus-visible{border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(200,23,15,.25),0 18px 32px -18px rgba(17,20,24,.4)}
+html[data-theme=light]:not(#_) .gq-m s.c{background:rgba(18,22,28,.07);border-color:transparent;color:#2F3338}
+html[data-theme=light]:not(#_) .gq-m s.l{background:transparent;border-color:rgba(18,22,28,.2);color:#4F545C}
+html[data-theme=light]:not(#_) .gq-m s.l{border:0;background:none}
 
 /* chosen light-mode options (from the sandbox lab), Dec 2026 */
 html[data-theme=light][data-lr]:not(#a):not(#b) .ring3d.on{opacity:calc(var(--lr) * var(--rgfade,1))!important}

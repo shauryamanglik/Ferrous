@@ -1,5 +1,5 @@
 {
-  "_README": "EDIT THIS FILE TO POST OR REMOVE JOBS. Set \"live\": false to pull a role off the site everywhere at once. See CAREERS-README.md for the field guide.",
+  "_README": "EDIT THIS FILE TO POST OR REMOVE JOBS. Set \"live\": false to pull a role off the site everywhere at once. See CAREERS-README.md for the field guide. \"workplace\" is one of: \"On-site\", \"Hybrid\" or \"Remote\" (only Remote is marked as a remote job for Google).",
 
   "config": {
     "tallyFormId": "q46o9d",

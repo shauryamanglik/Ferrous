@@ -511,6 +511,25 @@
     document.addEventListener('pointerover', function (e) { var b = e.target.closest && e.target.closest('.btn'); if (!b || !isLight()) return; var r = b.getBoundingClientRect(); b.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); b.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); }, { passive: true });
     document.addEventListener('pointermove', function (e) { var b = e.target.closest && e.target.closest('.btn-p'); if (!b || !isLight()) return; var r = b.getBoundingClientRect(); b.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); b.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); }, { passive: true });
     window.addEventListener('fg-theme', function () { if (!isLight()) document.querySelectorAll('.btn').forEach(function (b) { b.style.removeProperty('--mx'); b.style.removeProperty('--my'); }); }); }
-  function init() { themeUi(); swapMedia(); scr(); cpReady = true; copySwap(); icons(); if (!LIVE) { panel(); labLight(); } btnTrack(); revealNet(); glassSync(); glueArrows(); spotSetup(); metaRow(); facts(); mapTags(); svgArrows(); edges(); sparks(); sheen(); menuPlus(); ideas2(); brandGate(); chipNav(); ideas3(); }
+  /* careers: general application gate. While roles are open, the first tap on the general form asks once
+     whether one of them fits; "None of these fit" unlocks the form for the rest of the visit. */
+  function genGate() {
+    var sh = document.querySelector('.gq-shield'), q = document.getElementById('gq'); if (!sh || !q) return;
+    var box = sh.parentNode, fr = box.querySelector('iframe'), last = null;
+    document.body.appendChild(q);   // fixed overlay must not sit inside a transformed (revealed) ancestor
+    var ok = function () { box.classList.add('gq-ok'); if (sh.parentNode) sh.remove(); try { sessionStorage.setItem('fg-gq', '1'); } catch (e) {} };
+    try { if (sessionStorage.getItem('fg-gq')) { ok(); return; } } catch (e) {}
+    var open = function () { last = document.activeElement; q.hidden = false; document.body.classList.add('gq-open');
+      requestAnimationFrame(function () { q.classList.add('on'); var a = q.querySelector('.gq-roles a'); if (a) a.focus({ preventScroll: true }); }); };
+    var close = function (back) { q.classList.remove('on'); document.body.classList.remove('gq-open');
+      setTimeout(function () { q.hidden = true; }, 260); if (back && last && last.focus) last.focus({ preventScroll: true }); };
+    sh.addEventListener('click', open);
+    q.addEventListener('click', function (e) { if (e.target.closest('[data-gq-close]')) close(true); });
+    q.querySelector('.gq-go').addEventListener('click', function () { ok(); close(false); if (fr) setTimeout(function () { fr.focus(); }, 280); });
+    document.addEventListener('keydown', function (e) { if (!q.hidden && e.key === 'Escape') close(true); });
+    // keyboard users tabbing straight into the form get the same question
+    window.addEventListener('blur', function () { setTimeout(function () { if (!box.classList.contains('gq-ok') && fr && document.activeElement === fr && q.hidden) { fr.blur(); open(); } }, 0); });
+  }
+  function init() { themeUi(); swapMedia(); scr(); cpReady = true; copySwap(); icons(); if (!LIVE) { panel(); labLight(); } btnTrack(); genGate(); revealNet(); glassSync(); glueArrows(); spotSetup(); metaRow(); facts(); mapTags(); svgArrows(); edges(); sparks(); sheen(); menuPlus(); ideas2(); brandGate(); chipNav(); ideas3(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

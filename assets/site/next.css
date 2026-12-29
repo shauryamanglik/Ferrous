@@ -244,3 +244,4 @@ html:not(#_#_#_#_#_) .mnav .qa a svg{color:#fff!important;stroke:currentColor}
 /* the round button sits here; an arrow under it was one too many */
 .pg-next{padding-right:max(88px,calc((100vw - 1200px)/2))}.pg-next>svg{display:none}
 @media (max-width:350px){.ct>*{min-width:0}.ct .chipl{grid-template-columns:minmax(0,1fr)!important}}
+@media (min-width:821px) and (max-width:1240px){.nav .thm-nav{display:inline-flex!important;width:44px;height:44px;margin:0 0 0 auto;padding:0;border-radius:50%;flex-shrink:0}.nav .thm-nav~.burger{margin-left:0}.mnav .thm-m{display:none!important}}

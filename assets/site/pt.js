@@ -3,7 +3,7 @@
 (function () {
   var D = document.documentElement, SS = window.sessionStorage, K = 'ferrousPT';
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function mode() { return calm ? 'none' : (D.getAttribute('data-pt') || 'wipe'); }
+  function mode() { return calm ? 'none' : 'fade'; }
   // furnace glow: soft, irregular blooms of yellow, orange and red pour in from the top-left and flood the page,
   // then on the next page the whole glow drains off toward the bottom-right and fades. Every moving piece is
   // either a tiny gradient tile scaled by the GPU or one feathered cover layer, so it stays smooth on slow phones.
@@ -40,25 +40,27 @@
     if (dir === 'out') {
       document.body.appendChild(cv);
       var els = BL.map(function (b) { var e = document.createElement('div'); e.className = 'pt-bl'; e.style.background = 'radial-gradient(circle at 50% 50%,' + b[0] + ')'; e.style.borderRadius = b[1]; document.body.appendChild(e); return e; });
-      cv.animate([{ transform: 'translate3d(-170vw,-170vh,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 380, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'both' });
+      cv.animate([{ transform: 'translate3d(-170vw,-170vh,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 260, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'both' });
       // blooms surge ahead of the cover, then melt into it before the page changes (so the next page starts from the same frame)
       els.forEach(function (e, i) { var b = BL[i];
         e.animate([{ transform: T(-W * .05, -H * .05, .02, -30), opacity: 0 }, { opacity: 1, offset: .3 }, { transform: T(b[2] * W, b[3] * H, b[4] * Dg / 100 * .85, 0), opacity: 1, offset: .78 }, { transform: T(b[2] * W * 1.05, b[3] * H * 1.05, b[4] * Dg / 100 * .95, 6), opacity: 0 }],
-          { duration: 400, delay: b[5] * .3, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' }); });
-      setTimeout(function () { if (!window.__ptHold) done && done(); }, 400);
+          { duration: 270, delay: b[5] * .2, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' }); });
+      setTimeout(function () { if (!window.__ptHold) done && done(); }, 268);
     } else {
       document.body.appendChild(cv);
       // drain toward the bottom-right while fading: the feathered edge keeps it soft
       // light: slide fully off instead of fading (red fading over a light page reads as pink); dark unchanged
       var LT = document.documentElement.getAttribute('data-theme') === 'light';
       var an = cv.animate(LT ? [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(170vw,170vh,0)' }] : [{ transform: 'translate3d(0,0,0)', opacity: 1 }, { transform: 'translate3d(100vw,100vh,0)', opacity: 0 }],
-        { duration: 560, easing: 'cubic-bezier(.55,.05,.25,1)', fill: 'both' });
+        { duration: 380, easing: 'cubic-bezier(.55,.05,.25,1)', fill: 'both' });
       an.onfinish = function () { if (!window.__ptHold) cv.remove(); };
     }
   }
   var s = document.createElement('style'); s.textContent = css; (document.head || D).appendChild(s);
 
   // arriving from a transition: cover at once so the new page never flashes, then reveal
+  // arriving by reading on past the end of another page: the picture is already the same, so no wipe and no entrance
+  try { var fl = SS.getItem('ferrousFlow'); if (fl) { SS.removeItem('ferrousFlow'); SS.removeItem(K); D.classList.add('flowin'); if (fl === 'end') { D.classList.add('flowend'); setTimeout(function () { D.classList.remove('flowend', 'flowend-out'); }, 3000); } } } catch (e) {}
   var came = null; try { came = SS.getItem(K); SS.removeItem(K); } catch (e) {}
   if (came && came !== 'none') {
     D.classList.add('pt-cover');

@@ -51,7 +51,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (t.matches('.art')) $$('.draw', t).forEach((p, k) => { p.style.transitionDelay = Math.min(k * 14, 700) + 'ms'; p.style.strokeDashoffset = 0; });
   if (t.matches('[data-odo]')) rollOdo(t);
   $$('[data-odo]', t).forEach(rollOdo);
-}), { threshold: .2, rootMargin: '0px 0px -6% 0px' });
+}), { threshold: 0, rootMargin: '14% 0px 14% 0px' });
 const arm = root => $$('.rv,.sp,.card,.art,.ti,.units', root).forEach(el => io.observe(el));
 
 /* ---------- dust: fine motes drifting up through the light, with depth ---------- */
@@ -93,8 +93,7 @@ function chrome(cv, url, fb) {
   const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
   const fail = () => { cv.style.display = 'none'; fb.style.display = 'block'; };
   if (!gl) return fail();
-  cv.addEventListener('webglcontextlost', e => e.preventDefault(), { once: true });
-  cv.addEventListener('webglcontextrestored', () => chrome(cv, url, fb), { once: true });
+  cv.addEventListener('webglcontextlost', fail, { once: true });   // the plain wordmark takes its place until core.js has rebuilt the page
   const VS = 'attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
   const FS = `precision highp float;uniform sampler2D uM;uniform vec2 uX;uniform float uT;uniform float uA;uniform vec2 uP;uniform vec2 uL;uniform float uLs;uniform vec3 uLc;uniform float uLt;varying vec2 vUv;
 float wob(float t,float a,float b,float c){return sin(t*a)*.62+sin(t*b+1.73)*.26+sin(t*c+4.11)*.12;}
@@ -171,7 +170,7 @@ if (fine && !calm) {
 
 /* ---------- nav ---------- */
 const burger = $('.burger'); let lastTogStamp = -1e9, lastTogNow = -1e9;
-let mcT = 0; const setMenu = o => { const B = document.body; clearTimeout(mcT); if (!o && B.classList.contains('mopen')) { B.classList.add('mclosing'); mcT = setTimeout(() => B.classList.remove('mclosing'), 460); } else B.classList.remove('mclosing'); document.body.classList.toggle('mopen', o); document.body.classList.toggle('lock', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); };
+let mcT = 0; const setMenu = o => { const B = document.body; clearTimeout(mcT); if (!o && B.classList.contains('mopen')) { B.classList.add('mclosing'); mcT = setTimeout(() => B.classList.remove('mclosing'), document.documentElement.getAttribute('data-mv') === '1' ? 395 : 460); } else B.classList.remove('mclosing'); document.body.classList.toggle('mopen', o); document.body.classList.toggle('lock', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); };
 /* one toggle per tap: a queued second tap on a busy phone must never close what the first one opened */
 burger.addEventListener('click', e => { const now = performance.now();
   if (Math.min(e.timeStamp - lastTogStamp, now - lastTogNow) < 700) return;   // too soon after the last toggle by either clock: busy phone, queued or impatient tap
@@ -200,7 +199,7 @@ function journey(v) {
 }
 
 function onScroll() {
-  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  const y = scrollY, h = (window.__pg ? __pg.height() : document.documentElement.scrollHeight) - innerHeight;
   prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
   nav.classList.toggle('solid', y > 30);
   if (!document.body.classList.contains('menu-open') && !document.body.classList.contains('lock')) { if (innerWidth > 820 && performance.now() > (window.__noTuckUntil || 0) && y > (window.__ly || 0) + 12 && y > 900) nav.classList.add('tuck'); else if (y < (window.__ly || 0) - 4 || y < 120) nav.classList.remove('tuck'); }
@@ -366,6 +365,7 @@ function mapx(v) {
 function countUp(el, delay = 0) {
   const to = +el.dataset.to, node = el.firstChild, dur = 2600, fmt = v => Math.round(v).toLocaleString('en-IN');
   if (calm) { node.textContent = fmt(to); return; }
+  if (/iP(hone|ad|od)|^((?!chrome|android).)*safari/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent))) el.style.setProperty('filter', 'none', 'important');   // iOS and Safari leave a purple line at the edge of small text that is blurred every frame: spin it sharp there
   setTimeout(() => { const t0 = performance.now(); let prev = 0;
     (function f(t) { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4), v = to * e;
       const sp = Math.abs(v - prev) / Math.max(1, to) * 60; prev = v;
@@ -424,8 +424,9 @@ function kba(v) { $$('.k-ba', v).forEach(ba => { let d = false, touched = false;
   ba.addEventListener('pointerdown', e => { d = touched = true; ba.setPointerCapture(e.pointerId); setX(e.clientX); });
   ba.addEventListener('pointermove', e => { if (d) setX(e.clientX); }); ['pointerup', 'pointercancel'].forEach(t => ba.addEventListener(t, () => d = false));
   ba.addEventListener('keydown', e => { const c = parseFloat(ba.style.getPropertyValue('--p')) / 100 || .5; if (e.key === 'ArrowLeft') { setF(c - .05); e.preventDefault(); } if (e.key === 'ArrowRight') { setF(c + .05); e.preventDefault(); } touched = true; });
-  new IntersectionObserver((es, o) => { if (!es[0].isIntersecting || calm) return; o.disconnect(); const t0 = performance.now();
-    (function f(t) { if (touched) return; const k = Math.min(1, (t - t0) / 3000), e2 = k < 1 ? Math.sin(k * Math.PI * 2) * .3 * (1 - k) : 0; setF(.5 + e2); if (k < 1) requestAnimationFrame(f); })(t0); }, { threshold: .55 }).observe(ba); }); }
+  /* slides by itself for as long as nobody has touched it, and only while it is on screen */
+  let on = false, last = 0, ph = 0, amp = 0; const f = t => { if (touched || !on) return; const dt = Math.min(50, last ? t - last : 16); last = t; ph += dt / 7200 * Math.PI * 2; amp += (.36 - amp) * (1 - Math.exp(-dt / 900)); setF(.5 + Math.sin(ph) * amp); requestAnimationFrame(f); };
+  if (!calm) new IntersectionObserver((es, o) => { if (touched) return o.disconnect(); const was = on; on = es[0].isIntersecting; if (on && !was) { last = 0; requestAnimationFrame(f); } }, { threshold: .3 }).observe(ba); }); }
 
 /* ---------- company page components ---------- */
 function components(v) {
@@ -503,7 +504,7 @@ function goTo(t, smooth) {
     if (now - lastMove > 140) { const d = t.getBoundingClientRect().top - off(); if (Math.abs(d) > 4) scrollTo({ top: scrollY + d, behavior: 'auto' }); }
     if (now - t0 < 2400) requestAnimationFrame(settle); })();
 }
-(() => { const h = location.hash; if (!h || !/^#[\w-]+$/.test(h)) return;   // arriving with a section in the URL: jump once laid out, re-settle after images load
+(() => { const h = location.hash; if ((window.__pg && !__pg.first) || !h || !/^#[\w-]+$/.test(h)) return;   // arriving with a section in the URL: jump once laid out, re-settle after images load
   const go = () => { const t = document.getElementById(h.slice(1)); if (t && !t.matches('[data-view]')) goTo(t, false); };
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(go)); else requestAnimationFrame(go);
